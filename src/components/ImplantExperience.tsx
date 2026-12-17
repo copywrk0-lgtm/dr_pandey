@@ -1,4 +1,12 @@
 "use client";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { ContactShadows, Environment, useGLTF } from "@react-three/drei";
+import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import * as THREE from "three";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
+
 function createThreadMaps() {
   const width = 256, height = 1024;
   const heightCanvas = document.createElement("canvas");
@@ -38,14 +46,7 @@ function createThreadMaps() {
   normal.wrapS = normal.wrapT = THREE.RepeatWrapping;
   normal.repeat.set(1, 1); normal.colorSpace = THREE.NoColorSpace; normal.needsUpdate = true;
   return { bump, normal };
-  }
-import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Environment, useGLTF } from "@react-three/drei";
-import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import * as THREE from "three";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
+}
 
 function ProceduralImplant() {
   const screwGeometry = useMemo(() => {
