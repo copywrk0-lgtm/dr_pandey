@@ -268,3 +268,53 @@ html, body, main, section, .tooth-stage, .case-placeholder,
 .tooth-anatomy-viewer{isolation:isolate}
 .tooth-anatomy-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;z-index:0}
 .tooth-anatomy-viewer model-viewer{position:relative;z-index:1;background:transparent!important}
+
+
+/* Editorial, gallery-grade 3D anatomy feature */
+.tooth-masterpiece{position:relative;width:100%;padding:0;background:#fff;color:#263b34}
+.tooth-masterpiece-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 3px 13px;border-bottom:1px solid #e8ece7;color:#89958c;font-size:8px;font-weight:750;letter-spacing:.17em}
+.tooth-masterpiece-topline i{padding:0 5px;color:#bc826b;font-style:normal}
+.tooth-masterpiece-stage{position:relative;isolation:isolate;height:clamp(410px,46vw,560px);overflow:hidden;background:#fff}
+.tooth-masterpiece-aura{position:absolute;z-index:0;left:50%;top:48%;width:74%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(232,223,205,.42) 0%,rgba(247,244,236,.3) 37%,rgba(255,255,255,0) 72%)}
+.tooth-masterpiece-orbit{position:absolute;z-index:0;left:50%;top:49%;width:74%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(190,169,139,.2);border-radius:50%;pointer-events:none}
+.tooth-masterpiece-orbit-one{width:78%}
+.tooth-masterpiece-orbit-two{width:61%;border-style:dashed;border-color:rgba(190,169,139,.18)}
+.tooth-masterpiece-poster{position:absolute;z-index:1;left:50%;top:49%;width:68%;height:86%;transform:translate(-50%,-50%);object-fit:contain;pointer-events:none}
+.tooth-masterpiece-stage model-viewer{position:relative;z-index:2;width:100%;height:100%;background:transparent!important;--poster-color:transparent}
+.tooth-masterpiece-caption{position:absolute;z-index:4;right:8px;bottom:10px;left:8px;display:flex;justify-content:space-between;pointer-events:none;color:#9b9e93;font-size:7px;font-weight:750;letter-spacing:.16em}
+.tooth-masterpiece-caption b{padding-left:5px;color:#b9785f;font-size:11px}
+.tooth-callout{position:absolute;z-index:5;display:flex;align-items:center;gap:7px;padding:7px 9px;background:rgba(255,255,255,.88);border:1px solid rgba(231,231,220,.88);box-shadow:0 6px 22px rgba(58,63,48,.045);color:#58675d;font-size:7px;font-weight:800;letter-spacing:.13em;pointer-events:none;backdrop-filter:blur(8px)}
+.tooth-callout i{display:grid;width:17px;height:17px;place-items:center;border-radius:50%;background:#f4eee5;color:#b9785f;font-size:7px;font-style:normal}
+.tooth-callout-enamel{top:17%;left:2%}
+.tooth-callout-dentin{top:39%;right:1%}
+.tooth-callout-pulp{bottom:27%;left:2%}
+.tooth-callout-root{right:1%;bottom:14%}
+.tooth-masterpiece-legend{padding:16px 0 0;border-top:1px solid #e9ece7}
+.tooth-masterpiece-legend-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px;color:#91998f;font-size:7px;font-weight:800;letter-spacing:.16em}
+.tooth-masterpiece-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+.tooth-masterpiece-part{display:grid;grid-template-columns:23px 1fr;gap:7px;padding:9px 0;border-bottom:1px solid #f0f1ed}
+.tooth-masterpiece-part>span{padding-top:2px;color:#bd8068;font-size:8px;font-weight:800}
+.tooth-masterpiece-part strong{display:block;color:#394b40;font-size:9px;font-weight:750}
+.tooth-masterpiece-part p{margin:3px 0 0;color:#879087;font-size:8px;line-height:1.45}
+.tooth-masterpiece-foot{display:flex;justify-content:space-between;gap:10px;margin-top:13px;color:#a0a69d;font-size:7px;font-weight:750;letter-spacing:.13em}
+.tooth-masterpiece-foot a{color:#b9785f;white-space:nowrap}
+.tooth-masterpiece-note{margin:9px 0 0;color:#a3aaa2;font-size:7px;line-height:1.5}
+@media(max-width:767px){
+ .tooth-masterpiece-topline{font-size:7px}
+ .tooth-masterpiece-stage{height:390px}
+ .tooth-masterpiece-poster{width:86%;height:82%}
+ .tooth-masterpiece-orbit-one{width:94%}
+ .tooth-masterpiece-orbit-two{width:74%}
+ .tooth-callout{padding:5px 6px;font-size:6px}
+ .tooth-callout-enamel{top:13%;left:0}
+ .tooth-callout-dentin{right:0;top:35%}
+ .tooth-callout-pulp{left:0;bottom:25%}
+ .tooth-callout-root{right:0;bottom:12%}
+ .tooth-masterpiece-legend-head{font-size:6px}
+ .tooth-masterpiece-parts{column-gap:12px}
+ .tooth-masterpiece-part{grid-template-columns:19px 1fr;gap:5px}
+ .tooth-masterpiece-part strong{font-size:8px}
+ .tooth-masterpiece-part p{font-size:7px}
+ .tooth-masterpiece-foot{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){.tooth-masterpiece-orbit{animation:none}}
