@@ -6,7 +6,7 @@ import * as THREE from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import ToothReplacementStage, { isToothStageShowing, setToothStageProgress } from "@/components/ToothReplacementStage";
+import ToothReplacementStage, { getToothStageProgress, isToothStageShowing, setToothStageProgress } from "@/components/ToothReplacementStage";
 
 function createThreadMaps() {
   const width = 256, height = 1024;
@@ -135,6 +135,18 @@ function ImplantRig({rigRef,reduced,mobile}:{rigRef:React.RefObject<THREE.Group|
   const orbit=useRef<THREE.Group>(null);
   useFrame((state,delta)=>{
     if(orbit.current&&!reduced)orbit.current.rotation.y+=delta*0.075;
+    if(rigRef.current){
+      const fade=THREE.MathUtils.clamp((getToothStageProgress()-.9)/.1,0,1);
+      rigRef.current.traverse((node)=>{
+        if(!(node instanceof THREE.Mesh))return;
+        const materials=Array.isArray(node.material)?node.material:[node.material];
+        materials.forEach((material)=>{
+          if(material.userData.baseOpacity===undefined)material.userData.baseOpacity=material.opacity;
+          material.transparent=true;
+          material.opacity=material.userData.baseOpacity*fade;
+        });
+      });
+    }
     if(!inner.current)return;
     inner.current.position.y=reduced?0:Math.sin(state.clock.elapsedTime*.65)*.025;
     if(reduced)return;
@@ -175,6 +187,31 @@ export default function ImplantExperience(){
           scenes.forEach(([trigger,x,y,z,rx,ry,rz,scale])=>{const timeline=gsap.timeline({scrollTrigger:{trigger,start:"top bottom",end:"top top",scrub:1}});timeline.to(rig.current!.position,{x,y,z,duration:1,ease:"none"},0).to(rig.current!.rotation,{x:rx,y:ry,z:rz,duration:1,ease:"none"},0).to(rig.current!.scale,{x:scale*(mobile?.67:1),y:scale*(mobile?.67:1),z:scale*(mobile?.67:1),duration:1,ease:"none"},0);});
         }
         if(!media.matches)gsap.fromTo(".hero-word",{yPercent:115,opacity:0},{yPercent:0,opacity:1,duration:.9,stagger:.12,ease:"power4.out",delay:.25});
+        const toothSection=document.querySelector<HTMLElement>("#tooth-replacement");
+        if(toothSection){
+          const captions=Array.from(toothSection.querySelectorAll<HTMLElement>(".tooth-caption"));
+          const progressFill=toothSection.querySelector<HTMLElement>(".tooth-progress-track i");
+          const debugReadout=toothSection.querySelector<HTMLElement>("[data-tooth-debug]");
+          const syncToothStage=(progress:number,active:boolean)=>{
+            const p=THREE.MathUtils.clamp(progress,0,1);
+            setToothStageProgress(p,active);
+            const stage=Math.min(3,Math.floor(p*4));
+            toothSection.dataset.stage=String(stage);
+            toothSection.style.setProperty("--stage-progress",String(p));
+            captions.forEach((caption,index)=>caption.classList.toggle("is-active",index===stage));
+            if(progressFill)progressFill.style.transform="scaleY("+p+")";
+            if(debugReadout)debugReadout.textContent=p.toFixed(2);
+          };
+          ScrollTrigger.create({
+            trigger:"#tooth-replacement",
+            start:"top top",
+            end:"+=400%",
+            pin:true,
+            scrub:0.6,
+            onToggle:(self)=>syncToothStage(self.progress,self.isActive),
+            onUpdate:(self)=>syncToothStage(self.progress,self.isActive)
+          });
+        }
         const track=document.querySelector<HTMLElement>(".partner-track"),partner=document.querySelector<HTMLElement>("#partner");
         if(track&&partner&&!window.matchMedia("(max-width:767px)").matches&&!media.matches){
           const distance=()=>Math.max(0,track.scrollWidth-window.innerWidth+window.innerWidth*.16);
