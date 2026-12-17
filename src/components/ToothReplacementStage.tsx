@@ -93,6 +93,7 @@ function ImplantAssembly() {
   const screw = useRef<THREE.Group>(null);
   const abutment = useRef<THREE.Group>(null);
   const crown = useRef<THREE.Group>(null);
+  const crownGlow = useRef<THREE.PointLight>(null);
   const screwGeometry = useMemo(() => new THREE.LatheGeometry([
     new THREE.Vector2(0,-2.05),new THREE.Vector2(.055,-2.035),new THREE.Vector2(.105,-1.99),
     new THREE.Vector2(.16,-1.91),new THREE.Vector2(.205,-1.78),new THREE.Vector2(.255,-1.55),
@@ -120,10 +121,11 @@ function ImplantAssembly() {
     crown.current.visible=visible && p>=.82;
     crown.current.position.y=1.5*(1-crownIn);
     const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
-    const pulse = !mobile && p>.9 && p<1 ? 1+Math.sin((p-.9)*Math.PI*10)*.018 : 1;
-    crown.current.scale.set(.92*pulse,pulse,.92*pulse);
+    const pulse = !mobile && p>.9 && p<1 ? Math.pow(Math.sin((p-.9)*Math.PI*10),2) : 0;
+    if(crownGlow.current)crownGlow.current.intensity=pulse*1.4;
+    crown.current.scale.set(.92,1,.92);
   });
-  return <group position={[1.1,-.05,0]}>
+  return <group position={[1.1,-.05,0]}><pointLight ref={crownGlow} color="#fff2d8" intensity={0} distance={2.4} decay={2} position={[0,2.1,.35]}/>
     <group ref={screw} visible={false}><mesh geometry={screwGeometry} material={titanium} castShadow receiveShadow /></group>
     <group ref={abutment} visible={false} position={[0,.39,0]}><mesh castShadow><cylinderGeometry args={[.22,.25,.38,48]}/><meshPhysicalMaterial color="#bdc6ce" metalness={1} roughness={.28}/></mesh><mesh position={[0,.18,0]}><cylinderGeometry args={[.28,.28,.055,48]}/><primitive object={titanium}/></mesh></group>
     <group ref={crown} visible={false} position={[0,0,0]}><group scale={[.92,1,.92]}><mesh geometry={crownGeometry} material={ceramic} castShadow receiveShadow />{[[-.19,1.59,-.19],[.19,1.59,-.19],[-.19,1.59,.19],[.19,1.59,.19]].map(([x,y,z],i)=><mesh key={i} position={[x,y,z]} scale={[.17,.13,.17]} material={ceramic} castShadow receiveShadow><sphereGeometry args={[1,32,20]}/></mesh>)}</group></group>
