@@ -2,20 +2,20 @@
 
 import { createElement, useEffect, type CSSProperties } from "react";
 
-const MODEL = "https://cdn.mint.gg/owned-artifacts/002ed827cd6439fdb27caba836e6843e84e38e99fe0fb8d06afdb19b6aef79d6";
-const POSTER = "https://mint.gg/free-3d-models/png/tooth-cross-section-model.png?v=2026-12-08";
+const MODEL = "https://grab3d.com/dl/human-tooth/human-tooth-light.glb";
+const POSTER = "https://grab3d.com/m/human-tooth/human-tooth-3d-model.webp";
 
 const parts = [
-  ["01", "Enamel", "Hard outer shell that protects the crown."],
-  ["02", "Dentin", "Dense layer beneath enamel, surrounding the pulp."],
-  ["03", "Pulp chamber", "Central space containing living soft tissue."],
+  ["01", "Enamel", "The translucent, mineral-rich outer shield."],
+  ["02", "Dentin", "The resilient layer beneath the enamel."],
+  ["03", "Pulp chamber", "The living centre of the tooth."],
   ["04", "Pulp horns", "Extensions of the pulp into the crown."],
-  ["05", "Root canals", "Channels carrying pulp tissue through each root."],
-  ["06", "Nerve fibres", "Sensory fibres within the pulp."],
-  ["07", "Blood vessels", "Bring oxygen and nutrients to the pulp."],
-  ["08", "Gingiva", "Gum tissue around the neck of the tooth."],
-  ["09", "Crown", "Visible part of the tooth above the gumline."],
-  ["10", "Roots", "Anchor the tooth within its socket."],
+  ["05", "Root canals", "Channels carrying vessels and nerves."],
+  ["06", "Nerve fibres", "Sensory pathways within the pulp."],
+  ["07", "Blood vessels", "The tooth's internal nutrient supply."],
+  ["08", "Gingiva", "Protective tissue framing the tooth."],
+  ["09", "Crown", "The visible, functional surface."],
+  ["10", "Roots", "The anchors beneath the gumline."],
 ] as const;
 
 export default function ToothAnatomy3D() {
@@ -37,54 +37,65 @@ export default function ToothAnatomy3D() {
   } as CSSProperties;
 
   return (
-    <div className="tooth-anatomy-card">
-      <div className="tooth-anatomy-heading">
-        <div>
-          <p className="tooth-anatomy-kicker">INTERACTIVE ANATOMY / 01</p>
-          <h2>Inside a healthy tooth</h2>
-        </div>
-        <span className="tooth-anatomy-quality">3D · HIGH DETAIL</span>
+    <section className="tooth-masterpiece" aria-label="Interactive healthy tooth anatomy">
+      <div className="tooth-masterpiece-topline">
+        <span>THE ANATOMY OF A HEALTHY TOOTH</span>
+        <span>PLATE 01 <i>—</i> 10 STRUCTURES</span>
       </div>
-      <div className="tooth-anatomy-viewer">
-        <img className="tooth-anatomy-fallback" src={POSTER} alt="" aria-hidden="true" />
+      <div className="tooth-masterpiece-stage">
+        <div className="tooth-masterpiece-aura" />
+        <div className="tooth-masterpiece-orbit tooth-masterpiece-orbit-one" />
+        <div className="tooth-masterpiece-orbit tooth-masterpiece-orbit-two" />
+        <img className="tooth-masterpiece-poster" src={POSTER} alt="Detailed anatomical cutaway of a healthy human molar, showing enamel, dentin, pulp, nerves, blood vessels and roots." />
         {createElement("model-viewer", {
           src: MODEL,
-          alt: "High-detail cutaway 3D model of a healthy human molar showing enamel, dentin, pulp chamber, pulp horns, root canals, nerves, blood vessels, roots and gum tissue.",
+          poster: POSTER,
+          alt: "Interactive high-detail 3D anatomical cutaway of a healthy human molar with enamel, dentin, pulp chamber, nerves, blood vessels and roots.",
           "camera-controls": true,
           "auto-rotate": true,
-          "auto-rotate-delay": "900",
-          "rotation-per-second": "10deg",
+          "auto-rotate-delay": "1200",
+          "rotation-per-second": "8deg",
           "interaction-prompt": "none",
           "loading": "eager",
           "reveal": "auto",
-          "poster": POSTER,
-          "shadow-intensity": "0.65",
-          "shadow-softness": "0.9",
-          "exposure": "1.05",
+          "shadow-intensity": "1",
+          "shadow-softness": "1",
+          "exposure": "1.12",
           "tone-mapping": "aces",
           "environment-image": "neutral",
           "touch-action": "pan-y",
+          "camera-orbit": "0deg 72deg auto",
+          "field-of-view": "26deg",
           style: viewerStyle,
         })}
-        <span className="tooth-anatomy-drag">DRAG TO ROTATE <i>·</i> SCROLL TO ZOOM</span>
+        <div className="tooth-masterpiece-caption">
+          <span>ANATOMICAL STUDY</span>
+          <span>ROTATE TO EXPLORE <b>↗</b></span>
+        </div>
+        <div className="tooth-callout tooth-callout-enamel"><i>01</i><span>ENAMEL</span></div>
+        <div className="tooth-callout tooth-callout-dentin"><i>02</i><span>DENTIN</span></div>
+        <div className="tooth-callout tooth-callout-pulp"><i>03</i><span>PULP</span></div>
+        <div className="tooth-callout tooth-callout-root"><i>04</i><span>ROOT CANALS</span></div>
       </div>
-      <div className="tooth-anatomy-key-head">
-        <span>ANATOMY KEY</span>
-        <span>10 STRUCTURES</span>
+      <div className="tooth-masterpiece-legend">
+        <div className="tooth-masterpiece-legend-head">
+          <span>INSIDE THE TOOTH</span>
+          <span>SELECT A STRUCTURE TO UNDERSTAND ITS ROLE</span>
+        </div>
+        <div className="tooth-masterpiece-parts">
+          {parts.map(([number, name, detail]) => (
+            <div className="tooth-masterpiece-part" key={number}>
+              <span>{number}</span>
+              <div><strong>{name}</strong><p>{detail}</p></div>
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="tooth-anatomy-key">
-        {parts.map(([number, name, detail]) => (
-          <div className="tooth-anatomy-part" key={number}>
-            <span className="tooth-anatomy-number">{number}</span>
-            <div><strong>{name}</strong><p>{detail}</p></div>
-          </div>
-        ))}
+      <div className="tooth-masterpiece-foot">
+        <span>HUMAN MOLAR · LONGITUDINAL SECTION</span>
+        <a href="https://grab3d.com/models/anatomy/human-tooth/" target="_blank" rel="noreferrer">3D ASSET · CC0 PUBLIC DOMAIN ↗</a>
       </div>
-      <div className="tooth-anatomy-foot">
-        <span>HEALTHY MOLAR / LONGITUDINAL CUTAWAY</span>
-        <a href="https://grab3d.com/models/anatomy/human-tooth/" target="_blank" rel="noreferrer">MODEL DETAILS · CC0 ↗</a>
-      </div>
-      <p className="tooth-anatomy-note">Educational anatomical visualisation. Natural tooth anatomy varies between individuals; this model is not a diagnostic image.</p>
-    </div>
+      <p className="tooth-masterpiece-note">Illustrative anatomy for patient education. Individual anatomy and treatment needs vary.</p>
+    </section>
   );
 }
