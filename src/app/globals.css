@@ -170,3 +170,20 @@ a{color:inherit;text-decoration:none}button,a{touch-action:manipulation}button:f
  #portraits>h2{max-width:88vw}
  .quality-body{font-size:14px}
 }
+
+
+/* Keep the requested hero phrases to their authored two-line breaks. */
+.hero-copy-grid h1,.hero-display{font-size:clamp(3.4rem,6vw,7rem);max-width:100%}
+.hero-copy-grid h1{max-width:16ch}
+.hero-display{max-width:14ch}
+@media(max-width:900px){
+ .hero-copy-grid h1,.hero-display{font-size:clamp(2.7rem,5vw,4.4rem)}
+ .hero-copy-grid h1{max-width:16ch}
+ .hero-display{max-width:14ch}
+}
+@media(max-width:760px){
+ .hero-copy-grid h1,.hero-display{font-size:clamp(2.4rem,10vw,3.8rem)}
+ .hero-copy-grid h1{max-width:16ch}
+ .hero-display{max-width:14ch}
+ #services .service-list{max-width:72vw}
+}
