@@ -129,7 +129,7 @@ function ProceduralImplant() {
 }
 function LoadedImplant(){const gltf=useGLTF("/models/implant.glb");const clone=useMemo(()=>gltf.scene.clone(true),[gltf.scene]);return <primitive object={clone} scale={1.2}/>;}
 class ModelBoundary extends Component<{children:ReactNode},{failed:boolean}>{state={failed:false};static getDerivedStateFromError(){return {failed:true};}render(){return this.state.failed?<ProceduralImplant/>:this.props.children;}}
-function ImplantRig({rigRef,reduced}:{rigRef:React.RefObject<THREE.Group|null>;reduced:boolean}){
+function ImplantRig({rigRef,reduced,mobile}:{rigRef:React.RefObject<THREE.Group|null>;reduced:boolean;mobile:boolean}){
   const inner=useRef<THREE.Group>(null);
   const orbit=useRef<THREE.Group>(null);
   useFrame((state,delta)=>{
@@ -140,7 +140,7 @@ function ImplantRig({rigRef,reduced}:{rigRef:React.RefObject<THREE.Group|null>;r
     inner.current.rotation.x+=(state.pointer.y*.045-inner.current.rotation.x)*Math.min(1,delta*1.2);
     inner.current.rotation.z+=(-state.pointer.x*.055-inner.current.rotation.z)*Math.min(1,delta*1.2);
   });
-  return <group ref={rigRef} scale={0.78}>
+  return <group ref={rigRef} scale={mobile?0.52:0.78}>
     <group ref={inner}>
       <ModelBoundary><Suspense fallback={<ProceduralImplant/>}><LoadedImplant/></Suspense></ModelBoundary>
       <group ref={orbit} rotation={[THREE.MathUtils.degToRad(70),0,0]}>
@@ -191,7 +191,7 @@ export default function ImplantExperience(){
     <div className="implant-loader" data-hidden={!loading}><span className="loader-mark">DP</span><span>DR. PANDEY&apos;S DENTAL HOSPITAL</span></div>
     <div className="implant-canvas" aria-hidden="true"><Canvas dpr={mobile?1.5:[1,1.5]} camera={{position:[0,0,8],fov:34}} gl={{alpha:true,antialias:true,powerPreference:"high-performance"}} onCreated={({gl})=>gl.setClearColor(0x000000,0)}>
       <ambientLight intensity={.65}/><directionalLight position={[4,6,5]} intensity={2.1} castShadow shadow-mapSize={[1024,1024]}/><spotLight position={[-4,2,4]} intensity={1.1} angle={.55} penumbra={1}/>
-      <Suspense fallback={null}><Environment preset="studio"/><ImplantRig rigRef={rig} reduced={reduced}/><ContactShadows position={[0,-1.35,0]} opacity={.2} scale={5} blur={2.8} far={4}/></Suspense>
+      <Suspense fallback={null}><Environment preset="studio"/><ImplantRig rigRef={rig} reduced={reduced} mobile={mobile}/><ContactShadows position={[0,-1.35,0]} opacity={.2} scale={5} blur={2.8} far={4}/></Suspense>
     </Canvas></div>
   </>;
 }
