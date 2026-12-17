@@ -47,13 +47,6 @@ export default function Home(){
    <figure className="portrait-card portrait-two"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=760&auto=format&fit=crop&q=85" alt="Illustrative portrait of a smiling man"/><figcaption>02 / A SMILE, A STORY</figcaption></figure>
    <figure className="portrait-card portrait-three"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=760&auto=format&fit=crop&q=85" alt="Illustrative portrait of a smiling woman"/><figcaption>03 / A SMILE, A STORY</figcaption></figure>
   </div><p className="portrait-note">{c.portraitNote}</p></section>
-  <section id="contact" className="contact-section"><div className="contact-meta"><span>07 / DR. PANDEY&apos;S DENTAL HOSPITAL</span><span>UTTAM NAGAR · NEW DELHI</span></div><h2 className="dental-wordmark">DENTAL<span>®</span></h2>
-   <div className="contact-grid">
-    <div><span className="contact-label">{c.address}</span><p>{BUSINESS.address}</p><a href={CONTACT.directions} target="_blank" rel="noreferrer">{c.map} ↗</a></div>
-    <div><span className="contact-label">{c.hours}</span><p>{BUSINESS.hours}</p><a href={CONTACT.call}>{BUSINESS.phone}</a></div>
-    <div><span className="contact-label">START A CONVERSATION</span><a className="contact-call" href={CONTACT.call}>{c.call} ↗</a><a href={CONTACT.whatsapp} target="_blank" rel="noreferrer">WHATSAPP ↗</a></div>
-   </div>
-   <p className="contact-disclaimer">{c.schematic}. Treatment options and suitability require an individual clinical assessment. Years, clinic count and certifications marked [CONFIRM] must be verified by the clinic before publication.</p>
-  </section>
+
  </main>;
 }
