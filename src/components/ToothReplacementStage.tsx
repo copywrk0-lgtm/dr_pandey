@@ -119,7 +119,8 @@ function ImplantAssembly() {
     abutment.current.scale.y=seat;
     crown.current.visible=visible && p>=.82;
     crown.current.position.y=1.5*(1-crownIn);
-    const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;\n    const pulse = !mobile && p>.9 && p<1 ? 1+Math.sin((p-.9)*Math.PI*10)*.018 : 1;
+    const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
+    const pulse = !mobile && p>.9 && p<1 ? 1+Math.sin((p-.9)*Math.PI*10)*.018 : 1;
     crown.current.scale.set(.92*pulse,pulse,.92*pulse);
   });
   return <group position={[1.1,-.05,0]}>
