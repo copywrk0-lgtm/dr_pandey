@@ -13,9 +13,9 @@ export default function Header() {
           <span className="mt-1 text-[9px] font-semibold uppercase tracking-[.2em] text-muted-ink">Dental Hospital <span className="font-normal tracking-[.12em]">· Uttam Nagar</span></span>
         </a>
         <nav className="flex items-center gap-3 sm:gap-6" aria-label="Main navigation">
-          <a className="hidden text-[10px] font-semibold uppercase tracking-widest text-muted-ink transition hover:text-ink md:inline" href="#implant-approach">Our approach</a>
-          <a className="hidden text-[10px] font-semibold uppercase tracking-widest text-muted-ink transition hover:text-ink md:inline" href="#treatments">Treatments</a>
-          <a className="hidden text-[10px] font-semibold uppercase tracking-widest text-muted-ink transition hover:text-ink md:inline" href="#visit">Find us</a>
+          <a className="hidden text-[10px] font-semibold uppercase tracking-widest text-muted-ink transition hover:text-ink md:inline" href="#partner">Our approach</a>
+          <a className="hidden text-[10px] font-semibold uppercase tracking-widest text-muted-ink transition hover:text-ink md:inline" href="#services">Treatments</a>
+          <a className="hidden text-[10px] font-semibold uppercase tracking-widest text-muted-ink transition hover:text-ink md:inline" href="#contact">Find us</a>
           <div className="flex items-center gap-1 text-xs" role="group" aria-label="Choose language">
             <button onClick={() => setLanguage("en")} aria-pressed={language === "en"} className={`px-1.5 py-2 ${language === "en" ? "font-bold text-ink" : "text-muted-ink"}`}>EN</button>
             <span className="text-hairline">/</span>
