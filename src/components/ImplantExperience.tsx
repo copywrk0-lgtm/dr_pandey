@@ -50,7 +50,7 @@ export default function ImplantExperience(){
             ["#quality",0,0,0,0,Math.PI*2,0,1.02],["#services",-2.2,-.1,0,.25,Math.PI*2+.7,-.3,.72],
             ["#portraits",1.9,.05,0,.4,Math.PI*3,.25,.68],["#contact",0,-.4,0,0,Math.PI*4,0,.52]
           ];
-          scenes.forEach(([trigger,x,y,z,rx,ry,rz,scale])=>{const timeline=gsap.timeline({scrollTrigger:{trigger,start:"top bottom",end:"top top",scrub:1}});timeline.to(rig.current!.position,{x,y,z,duration:1,ease:"none"},0).to(rig.current!.rotation,{x:rx,y:ry,z:rz,duration:1,ease:"none"},0).to(rig.current!,{scale,duration:1,ease:"none"},0);});
+          scenes.forEach(([trigger,x,y,z,rx,ry,rz,scale])=>{const timeline=gsap.timeline({scrollTrigger:{trigger,start:"top bottom",end:"top top",scrub:1}});timeline.to(rig.current!.position,{x,y,z,duration:1,ease:"none"},0).to(rig.current!.rotation,{x:rx,y:ry,z:rz,duration:1,ease:"none"},0).to(rig.current!.scale,{x:scale,y:scale,z:scale,duration:1,ease:"none"},0);});
         }
         if(!media.matches)gsap.fromTo(".hero-word",{yPercent:115,opacity:0},{yPercent:0,opacity:1,duration:.9,stagger:.12,ease:"power4.out",delay:.25});
         const track=document.querySelector<HTMLElement>(".partner-track"),partner=document.querySelector<HTMLElement>("#partner");
