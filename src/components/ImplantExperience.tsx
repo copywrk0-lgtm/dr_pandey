@@ -70,10 +70,10 @@ function ProceduralImplant() {
 
   const crownCeramic = useMemo(() => new THREE.MeshPhysicalMaterial({
     color: "#f3eee4",
-    roughness: 0.15,
+    roughness: 0.1,
     metalness: 0,
     clearcoat: 1,
-    clearcoatRoughness: 0.08
+    clearcoatRoughness: 0.05
   }), []);
 
   const titanium = useMemo(() => new THREE.MeshPhysicalMaterial({
