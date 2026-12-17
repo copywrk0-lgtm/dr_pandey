@@ -38,9 +38,9 @@ export default function ImplantExperience(){
     const change=()=>setReduced(media.matches);media.addEventListener("change",change);
     const loader=window.setTimeout(()=>setLoading(false),850);
     gsap.registerPlugin(ScrollTrigger);
-    const lenis=new Lenis({duration:1.05,smoothWheel:true,anchors:true});
-    lenis.on("scroll",ScrollTrigger.update);
-    const tick=(time:number)=>lenis.raf(time*1000);gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);
+    const lenis=media.matches?null:new Lenis({duration:1.05,smoothWheel:true,anchors:true});
+    lenis?.on("scroll",ScrollTrigger.update);
+    const tick=(time:number)=>lenis?.raf(time*1000);if(lenis){gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);}
     let ctx:gsap.Context|undefined;
     const setup=()=>{
       ctx=gsap.context(()=>{
@@ -64,7 +64,7 @@ export default function ImplantExperience(){
       ScrollTrigger.refresh();
     };
     const raf=requestAnimationFrame(setup);
-    return ()=>{cancelAnimationFrame(raf);window.clearTimeout(loader);media.removeEventListener("change",change);ctx?.revert();gsap.ticker.remove(tick);lenis.destroy();ScrollTrigger.getAll().forEach(t=>t.kill());};
+    return ()=>{cancelAnimationFrame(raf);window.clearTimeout(loader);media.removeEventListener("change",change);ctx?.revert();if(lenis){gsap.ticker.remove(tick);lenis.destroy();}ScrollTrigger.getAll().forEach(t=>t.kill());};
   },[]);
   return <>
     <div className="implant-loader" data-hidden={!loading}><span className="loader-mark">DP</span><span>DR. PANDEY&apos;S DENTAL HOSPITAL</span></div>
