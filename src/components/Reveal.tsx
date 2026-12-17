@@ -1,0 +1,3 @@
+"use client";
+import {useEffect, useRef} from "react";
+export default function Reveal({children}:{children:React.ReactNode}){const ref=useRef<HTMLDivElement>(null);useEffect(()=>{const el=ref.current;if(!el)return;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){el.classList.add("is-visible");return;}el.classList.add("reveal");const io=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){el.classList.add("is-visible");io.disconnect();}},{threshold:.12,rootMargin:"0px 0px -45px 0px"});io.observe(el);return()=>io.disconnect();},[]);return <div ref={ref}>{children}</div>}

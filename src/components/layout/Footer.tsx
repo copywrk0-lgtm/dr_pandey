@@ -1,12 +1,2 @@
-import { BUSINESS,CONTACT } from "@/lib/constants";
-export default function Footer(){return <footer id="contact" className="cinematic-footer"><div className="section-wrap">
- <div className="footer-brand-line"><span>DR. PANDEY&apos;S DENTAL HOSPITAL</span><span>UTTAM NAGAR / NEW DELHI</span></div>
- <h2 className="footer-wordmark">DENTAL<span>®</span></h2>
- <div className="footer-details">
-  <div><span>VISIT THE CLINIC</span><p>{BUSINESS.address}</p><a href={CONTACT.directions} target="_blank" rel="noreferrer">OPEN IN MAPS ↗</a></div>
-  <div><span>CLINIC HOURS</span><p>{BUSINESS.hours}</p><a href={CONTACT.call}>{BUSINESS.phone}</a></div>
-  <div><span>GET IN TOUCH</span><a className="footer-call" href={CONTACT.call}>CALL CLINIC ↗</a><a href={CONTACT.whatsapp} target="_blank" rel="noreferrer">WHATSAPP ↗</a></div>
- </div>
- <div className="footer-bottom"><span>© {new Date().getFullYear()} DR. PANDEY&apos;S DENTAL HOSPITAL</span><span>SCHEMATIC ILLUSTRATION · NOT TO SCALE</span></div>
- <p className="footer-disclaimer">Information on this website is for general guidance. Treatment suitability and care plans require an assessment by a dental professional. Claims marked [CONFIRM] must be verified by the clinic before publication.</p>
- </div></footer>}
+import {BUSINESS,CONTACT} from "@/lib/constants";
+export default function Footer(){return <footer className="site-footer"><div className="footer-top"><div className="footer-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M31 7C19 18 11 31 15 45c3 10 14 13 23 6 9-7 14-18 12-31-1 9-5 16-11 21 2-12-1-24-8-34Z" fill="#91B72E"/><path d="M34 17c13 4 19 16 13 28-4 8-12 12-21 9 12-1 19-9 18-18-1-8-5-14-10-19Z" fill="#fff"/></svg><b>Dr. Pandey's Dental Hospital</b></div><span>THOUGHTFUL DENTAL CARE · UTTAM NAGAR, NEW DELHI</span></div><div className="footer-bottom"><span>© {new Date().getFullYear()} DR. PANDEY'S DENTAL HOSPITAL</span><span>{BUSINESS.phone} · <a href={CONTACT.directions}>DIRECTIONS ↗</a></span></div></footer>}
