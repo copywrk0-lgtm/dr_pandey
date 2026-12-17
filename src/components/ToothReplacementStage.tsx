@@ -10,6 +10,7 @@ export function setToothStageProgress(progress: number, active: boolean) {
   stageActive = active;
 }
 export function isToothStageShowing() { return stageActive && stageProgress < 0.995; }
+export function getToothStageProgress() { return stageProgress; }
 
 function makeToothMaterial() {
   const material = new THREE.MeshPhysicalMaterial({
