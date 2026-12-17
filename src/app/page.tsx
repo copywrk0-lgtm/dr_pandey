@@ -2,7 +2,7 @@
 
 import { BUSINESS, CONTACT, COPY } from "@/lib/constants";
 import { useLanguage } from "@/components/SiteShell";
-import ToothIllustration from "@/components/ToothIllustration";
+import ToothAnatomy3D from "@/components/ToothAnatomy3D";
 import ToothLab from "@/components/ToothLab";
 import TreatmentIndex from "@/components/TreatmentIndex";
 import TrustStrip from "@/components/TrustStrip";
@@ -56,12 +56,7 @@ export default function Home() {
             <div><p className="text-xs font-semibold">{BUSINESS.hours}</p><p className="annotation mt-1">Open every day</p></div>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-[570px]">
-          <div className="absolute -left-2 top-8 z-10 hidden text-right md:block"><p className="annotation">Fig. 01</p><p className="annotation mt-1">Dental anatomy</p></div>
-          <div className="tooth-stage border border-hairline p-5 sm:p-8"><ToothIllustration /></div>
-          <div className="mt-3 flex items-center justify-between"><span className="annotation">Enamel / Dentin / Pulp / Root</span><span className="plate-number text-[9px] text-muted-ink">01 — 04</span></div>
-          <div className="measure-ticks mt-3" />
-        </div>
+        <div className="relative mx-auto w-full max-w-[600px]"><ToothAnatomy3D /></div>
       </section>
 
       <div className="border-y border-hairline py-4">
