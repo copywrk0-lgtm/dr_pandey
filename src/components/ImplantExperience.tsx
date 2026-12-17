@@ -28,19 +28,44 @@ function ProceduralImplant() {
   }, []);
 
   const threadGeometry = useMemo(() => {
-    // One continuous, fine helical crest follows the taper of the screw.
-    const turns = 18;
-    const samples = turns * 48;
-    const points: THREE.Vector3[] = [];
-    for (let i = 0; i <= samples; i++) {
-      const t = i / samples;
-      const y = -1.88 + t * 2.0;
-      const radius = 0.18 + t * 0.22 + 0.012 * Math.sin(Math.PI * t);
+    // A continuous trapezoidal thread swept along a tapered helix (not stacked rings).
+    const turns = 21;
+    const stepsPerTurn = 64;
+    const steps = turns * stepsPerTurn;
+    const profile = [0.0, 0.052, 0.052, 0.0];
+    const vertices: number[] = [];
+    const indices: number[] = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const y = -1.91 + t * 2.03;
+      const coreRadius = 0.17 + t * 0.22;
       const angle = t * turns * Math.PI * 2;
-      points.push(new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius));
+      const radial = new THREE.Vector3(Math.cos(angle), 0, Math.sin(angle));
+      const around = new THREE.Vector3(-Math.sin(angle), 0, Math.cos(angle));
+      // The four vertices form a shallow trapezoid in the radial/axial plane.
+      const crest = profile.map((offset, j) => {
+        const axial = j === 0 || j === 3 ? -0.035 : 0.035;
+        const radius = coreRadius + offset;
+        return new THREE.Vector3(
+          radial.x * radius,
+          y + axial,
+          radial.z * radius
+        );
+      });
+      crest.forEach(v => vertices.push(v.x, v.y, v.z));
+      if (i > 0) {
+        const a = (i - 1) * 4, b = i * 4;
+        for (let j = 0; j < 4; j++) {
+          const k = (j + 1) % 4;
+          indices.push(a + j, b + j, b + k, a + j, b + k, a + k);
+        }
+      }
     }
-    const curve = new THREE.CatmullRomCurve3(points);
-    return new THREE.TubeGeometry(curve, samples, 0.027, 8, false);
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+    return geometry;
   }, []);
 
   const crownCeramic = useMemo(() => new THREE.MeshPhysicalMaterial({
@@ -115,23 +140,23 @@ function ImplantRig({rigRef,reduced}:{rigRef:React.RefObject<THREE.Group|null>;r
     inner.current.rotation.x+=(state.pointer.y*.045-inner.current.rotation.x)*Math.min(1,delta*1.2);
     inner.current.rotation.z+=(-state.pointer.x*.055-inner.current.rotation.z)*Math.min(1,delta*1.2);
   });
-  return <group ref={rigRef} scale={0.6}>
+  return <group ref={rigRef} scale={0.78}>
     <group ref={inner}>
       <ModelBoundary><Suspense fallback={<ProceduralImplant/>}><LoadedImplant/></Suspense></ModelBoundary>
       <group ref={orbit} rotation={[THREE.MathUtils.degToRad(70),0,0]}>
         <mesh scale={[1.35,0.62,1]}>
-          <torusGeometry args={[1.08,.004,8,160]}/>
-          <meshBasicMaterial color="#9eacbb" transparent opacity={.3} depthWrite={false}/>
+          <torusGeometry args={[1.08,.006,8,160]}/>
+          <meshBasicMaterial color="#9eacbb" transparent opacity={.45} depthWrite={false}/>
         </mesh>
       </group>
     </group>
   </group>;
 }
 export default function ImplantExperience(){
-  const rig=useRef<THREE.Group|null>(null);const [reduced,setReduced]=useState(false);const [loading,setLoading]=useState(true);
+  const rig=useRef<THREE.Group|null>(null);const [reduced,setReduced]=useState(false);const [loading,setLoading]=useState(true);const [mobile,setMobile]=useState(false);
   useEffect(()=>{
-    const media=window.matchMedia("(prefers-reduced-motion: reduce)");setReduced(media.matches);
-    const change=()=>setReduced(media.matches);media.addEventListener("change",change);
+    const media=window.matchMedia("(prefers-reduced-motion: reduce)");const mobileMedia=window.matchMedia("(max-width: 767px)");setMobile(mobileMedia.matches);setReduced(media.matches);
+    const change=()=>setReduced(media.matches);const mobileChange=()=>setMobile(mobileMedia.matches);media.addEventListener("change",change);mobileMedia.addEventListener("change",mobileChange);
     const loader=window.setTimeout(()=>setLoading(false),850);
     gsap.registerPlugin(ScrollTrigger);
     const lenis=media.matches?null:new Lenis({duration:1.05,smoothWheel:true,anchors:true});
@@ -142,9 +167,9 @@ export default function ImplantExperience(){
       ctx=gsap.context(()=>{
         if(!media.matches&&rig.current){
           const scenes:[string,number,number,number,number,number,number,number][]=[
-            ["#partner",2.25,0,0,.15,1.25,-.25,.6],["#numbers",2.15,0,0,.4,2.3,.15,.48],
-            ["#quality",0,0,0,0,Math.PI*2,0,.6],["#services",3.25,-.1,0,.25,Math.PI*2+.7,-.3,.48],
-            ["#portraits",1.9,.05,0,.4,Math.PI*3,.25,.48],["#contact",0,-.4,0,0,Math.PI*4,0,.4]
+            ["#partner",2.25,0,0,.15,1.25,-.25,.78],["#numbers",2.15,0,0,.4,2.3,.15,.624],
+            ["#quality",0,0,0,0,Math.PI*2,0,.78],["#services",3.25,-.1,0,.25,Math.PI*2+.7,-.3,.624],
+            ["#portraits",1.9,.05,0,.4,Math.PI*3,.25,.624],["#contact",0,-.4,0,0,Math.PI*4,0,.52]
           ];
           scenes.forEach(([trigger,x,y,z,rx,ry,rz,scale])=>{const timeline=gsap.timeline({scrollTrigger:{trigger,start:"top bottom",end:"top top",scrub:1}});timeline.to(rig.current!.position,{x,y,z,duration:1,ease:"none"},0).to(rig.current!.rotation,{x:rx,y:ry,z:rz,duration:1,ease:"none"},0).to(rig.current!.scale,{x:scale,y:scale,z:scale,duration:1,ease:"none"},0);});
         }
@@ -160,11 +185,11 @@ export default function ImplantExperience(){
       ScrollTrigger.refresh();
     };
     const raf=requestAnimationFrame(setup);
-    return ()=>{cancelAnimationFrame(raf);window.clearTimeout(loader);media.removeEventListener("change",change);ctx?.revert();if(lenis){gsap.ticker.remove(tick);lenis.destroy();}ScrollTrigger.getAll().forEach(t=>t.kill());};
+    return ()=>{cancelAnimationFrame(raf);window.clearTimeout(loader);media.removeEventListener("change",change);mobileMedia.removeEventListener("change",mobileChange);ctx?.revert();if(lenis){gsap.ticker.remove(tick);lenis.destroy();}ScrollTrigger.getAll().forEach(t=>t.kill());};
   },[]);
   return <>
     <div className="implant-loader" data-hidden={!loading}><span className="loader-mark">DP</span><span>DR. PANDEY&apos;S DENTAL HOSPITAL</span></div>
-    <div className="implant-canvas" aria-hidden="true"><Canvas dpr={[1,1.5]} camera={{position:[0,0,8],fov:34}} gl={{alpha:true,antialias:true,powerPreference:"high-performance"}} onCreated={({gl})=>gl.setClearColor(0x000000,0)}>
+    <div className="implant-canvas" aria-hidden="true"><Canvas dpr={mobile?1.5:[1,1.5]} camera={{position:[0,0,8],fov:34}} gl={{alpha:true,antialias:true,powerPreference:"high-performance"}} onCreated={({gl})=>gl.setClearColor(0x000000,0)}>
       <ambientLight intensity={.65}/><directionalLight position={[4,6,5]} intensity={2.1} castShadow shadow-mapSize={[1024,1024]}/><spotLight position={[-4,2,4]} intensity={1.1} angle={.55} penumbra={1}/>
       <Suspense fallback={null}><Environment preset="studio"/><ImplantRig rigRef={rig} reduced={reduced}/><ContactShadows position={[0,-1.35,0]} opacity={.2} scale={5} blur={2.8} far={4}/></Suspense>
     </Canvas></div>
