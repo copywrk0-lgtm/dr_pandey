@@ -2,7 +2,8 @@
 
 import { createElement, useEffect, type CSSProperties } from "react";
 
-const MODEL = "https://grab3d.com/dl/human-tooth/human-tooth-light.glb";
+const MODEL = "https://cdn.mint.gg/owned-artifacts/002ed827cd6439fdb27caba836e6843e84e38e99fe0fb8d06afdb19b6aef79d6";
+const POSTER = "https://mint.gg/free-3d-models/png/tooth-cross-section-model.png?v=2026-12-08";
 
 const parts = [
   ["01", "Enamel", "Hard outer shell that protects the crown."],
@@ -55,6 +56,8 @@ export default function ToothAnatomy3D() {
           "interaction-prompt": "none",
           "loading": "eager",
           "reveal": "auto",
+          "poster": POSTER,
+          "alt": "High-detail cutaway 3D model of a healthy human molar showing enamel, dentin, pulp chamber, pulp horns, root canals, nerves, blood vessels, roots and gum tissue.",
           "shadow-intensity": "0.65",
           "shadow-softness": "0.9",
           "exposure": "1.05",
