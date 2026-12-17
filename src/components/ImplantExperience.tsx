@@ -27,45 +27,45 @@ function ProceduralImplant() {
     return new THREE.LatheGeometry(profile, 96);
   }, []);
 
-  const threadGeometry = useMemo(() => {
-    // A continuous trapezoidal thread swept along a tapered helix (not stacked rings).
-    const turns = 21;
-    const stepsPerTurn = 64;
-    const steps = turns * stepsPerTurn;
-    const profile = [0.0, 0.052, 0.052, 0.0];
-    const vertices: number[] = [];
-    const indices: number[] = [];
-    for (let i = 0; i <= steps; i++) {
-      const t = i / steps;
-      const y = -1.91 + t * 2.03;
-      const coreRadius = 0.17 + t * 0.22;
-      const angle = t * turns * Math.PI * 2;
-      const radial = new THREE.Vector3(Math.cos(angle), 0, Math.sin(angle));
-      const around = new THREE.Vector3(-Math.sin(angle), 0, Math.cos(angle));
-      // The four vertices form a shallow trapezoid in the radial/axial plane.
-      const crest = profile.map((offset, j) => {
-        const axial = j === 0 || j === 3 ? -0.035 : 0.035;
-        const radius = coreRadius + offset;
-        return new THREE.Vector3(
-          radial.x * radius,
-          y + axial,
-          radial.z * radius
-        );
-      });
-      crest.forEach(v => vertices.push(v.x, v.y, v.z));
-      if (i > 0) {
-        const a = (i - 1) * 4, b = i * 4;
-        for (let j = 0; j < 4; j++) {
-          const k = (j + 1) % 4;
-          indices.push(a + j, b + j, b + k, a + j, b + k, a + k);
-        }
-      }
+  const threadMaps = useMemo(() => {
+    const width = 256, height = 1024;
+    const heightCanvas = document.createElement("canvas");
+    heightCanvas.width = width; heightCanvas.height = height;
+    const hctx = heightCanvas.getContext("2d");
+    if (!hctx) throw new Error("Canvas texture context unavailable");
+    const image = hctx.createImageData(width, height);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const phase = ((y / height * 22) + (x / width * Math.tan(THREE.MathUtils.degToRad(25)) * 22) + 1) % 1;
+      const edge = Math.min(phase, 1 - phase);
+      const value = edge < 0.22 ? 224 : 112;
+      const p = (y * width + x) * 4;
+      image.data[p] = value; image.data[p + 1] = value; image.data[p + 2] = value; image.data[p + 3] = 255;
     }
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
-    geometry.setIndex(indices);
-    geometry.computeVertexNormals();
-    return geometry;
+    hctx.putImageData(image, 0, 0);
+    const bump = new THREE.CanvasTexture(heightCanvas);
+    bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
+    bump.repeat.set(1, 1); bump.colorSpace = THREE.NoColorSpace; bump.needsUpdate = true;
+    const normalCanvas = document.createElement("canvas");
+    normalCanvas.width = width; normalCanvas.height = height;
+    const nctx = normalCanvas.getContext("2d");
+    if (!nctx) throw new Error("Normal texture context unavailable");
+    const normalImage = nctx.createImageData(width, height);
+    const sample = (x: number, y: number) => image.data[(((y + height) % height) * width + ((x + width) % width)) * 4] / 255;
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const nx = -(sample(x + 1, y) - sample(x - 1, y)) * 3.2;
+      const ny = -(sample(x, y + 1) - sample(x, y - 1)) * 3.2;
+      const nz = 1, length = Math.sqrt(nx * nx + ny * ny + nz * nz);
+      const p = (y * width + x) * 4;
+      normalImage.data[p] = (nx / length * .5 + .5) * 255;
+      normalImage.data[p + 1] = (ny / length * .5 + .5) * 255;
+      normalImage.data[p + 2] = (nz / length * .5 + .5) * 255;
+      normalImage.data[p + 3] = 255;
+    }
+    nctx.putImageData(normalImage, 0, 0);
+    const normal = new THREE.CanvasTexture(normalCanvas);
+    normal.wrapS = normal.wrapT = THREE.RepeatWrapping;
+    normal.repeat.set(1, 1); normal.colorSpace = THREE.NoColorSpace; normal.needsUpdate = true;
+    return { bump, normal };
   }, []);
 
   const crownCeramic = useMemo(() => new THREE.MeshPhysicalMaterial({
@@ -77,10 +77,10 @@ function ProceduralImplant() {
   }), []);
 
   const titanium = useMemo(() => new THREE.MeshPhysicalMaterial({
-    color: "#aeb9c5",
-    metalness: 1,
-    roughness: 0.3
-  }), []);
+    color: "#aeb9c5", metalness: 1, roughness: 0.3,
+    bumpMap: threadMaps.bump, bumpScale: 1.2,
+    normalMap: threadMaps.normal, normalScale: new THREE.Vector2(1.2, 1.2)
+  }), [threadMaps]);
 
   const crownBase = useMemo(() => new THREE.LatheGeometry([
     new THREE.Vector2(0, 0.56),
@@ -99,7 +99,6 @@ function ProceduralImplant() {
   return <group>
     {/* Screw: tapered titanium fixture, fine helical thread and rounded tip. */}
     <mesh geometry={screwGeometry} material={titanium} castShadow receiveShadow />
-    <mesh geometry={threadGeometry} material={titanium} castShadow receiveShadow />
 
     {/* Abutment: short machined collar between fixture and crown. */}
     <mesh position={[0, 0.39, 0]} castShadow>
@@ -116,18 +115,21 @@ function ProceduralImplant() {
       <mesh geometry={crownBase} material={crownCeramic} castShadow receiveShadow />
       {[
         [-0.205, 1.61, -0.19],
-        [0.205, 1.61, -0.19],
-        [-0.205, 1.61, 0.19],
-        [0.205, 1.61, 0.19]
+        [0.205, 1.625, -0.19],
+        [-0.205, 1.625, 0.19],
+        [0.205, 1.625, 0.19]
       ].map(([x, y, z], index) => (
-        <mesh key={index} position={[x, y, z]} scale={[0.205, 0.19, 0.205]} material={crownCeramic} castShadow>
-          <sphereGeometry args={[1, 32, 24]} />
+        <mesh key={index} position={[x, y, z]} rotation={[0, Math.PI / 4, 0]} material={crownCeramic} castShadow receiveShadow>
+          <coneGeometry args={[0.19, 0.105, 4, 1]} />
         </mesh>
       ))}
+      <mesh position={[0, 1.665, 0]} scale={[0.105, 0.018, 0.105]} material={crownCeramic}>
+        <sphereGeometry args={[1, 24, 12]} />
+      </mesh>
     </group>
   </group>;
 }
-function LoadedImplant(){const gltf=useGLTF("/models/implant.glb");const clone=useMemo(()=>gltf.scene.clone(true),[gltf.scene]);return <primitive object={clone} scale={1.2}/>;}
+function LoadedImplant(){const gltf=useGLTF("/models/implant.glb");const clone=useMemo(()=>{const root=gltf.scene.clone(true);root.traverse((node)=>{if(!(node instanceof THREE.Mesh))return;const materialName=Array.isArray(node.material)?node.material.map(m=>m.name).join(" "):node.material.name;const name=(node.name+" "+materialName).toLowerCase();if(/screw|fixture|implant.?body|thread/.test(name)){const source=Array.isArray(node.material)?node.material[0]:node.material;const material=source.clone() as THREE.MeshPhysicalMaterial;material.color.set("#aeb9c5");material.metalness=1;material.bumpMap=threadMaps.bump;material.bumpScale=1.2;material.normalMap=threadMaps.normal;material.normalScale.set(1.2,1.2);material.needsUpdate=true;node.material=material;}});return root;},[gltf.scene]);return <primitive object={clone} scale={1.2}/>;}
 class ModelBoundary extends Component<{children:ReactNode},{failed:boolean}>{state={failed:false};static getDerivedStateFromError(){return {failed:true};}render(){return this.state.failed?<ProceduralImplant/>:this.props.children;}}
 function ImplantRig({rigRef,reduced,mobile}:{rigRef:React.RefObject<THREE.Group|null>;reduced:boolean;mobile:boolean}){
   const inner=useRef<THREE.Group>(null);
