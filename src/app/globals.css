@@ -76,7 +76,19 @@ a{color:inherit;text-decoration:none}button,a{touch-action:manipulation}button:f
 .contact-grid p,.contact-grid a{font-size:11px;line-height:1.7;color:#e4eaf0;margin:0}
 .contact-grid a{border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:3px}.contact-grid .contact-call{font-size:14px}
 .contact-disclaimer{max-width:900px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:9px;line-height:1.7;color:#a9b4bf}
-.cinematic-footer{display:none}
+.cinematic-footer{display:block;position:relative;z-index:2;padding:70px 0 28px;background:#1d2733;color:#f1f5f8}
+.footer-brand-line,.footer-bottom{display:flex;justify-content:space-between;gap:20px;color:#9ba9b7;font-size:8px;letter-spacing:.18em}
+.footer-wordmark{font-size:clamp(5rem,24vw,26rem);line-height:.78;letter-spacing:-.11em;font-weight:550;margin:13vh 0 10vh;white-space:nowrap}
+.footer-wordmark span{font-size:.12em;vertical-align:top;letter-spacing:0}
+.footer-details{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding:30px 0 55px;border-top:1px solid rgba(255,255,255,.18)}
+.footer-details>div{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.footer-details>div>span{font-size:8px;letter-spacing:.17em;color:#9ba9b7}
+.footer-details p,.footer-details a{font-size:11px;line-height:1.7;color:#e4eaf0;margin:0}
+.footer-details a{border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:3px}
+.footer-details .footer-call{font-size:14px}
+.footer-bottom{padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:7px}
+.footer-disclaimer{max-width:900px;font-size:9px;line-height:1.7;color:#a9b4bf}
+@media(max-width:760px){.cinematic-footer{padding:45px 20px 95px}.footer-brand-line,.footer-bottom{font-size:7px;letter-spacing:.1em}.footer-wordmark{font-size:23vw;margin:14vh 0 9vh}.footer-details{grid-template-columns:1fr 1fr;gap:30px 18px;padding:25px 0 35px}.footer-details>div:first-child{grid-column:1/-1}.footer-details p,.footer-details a{font-size:10px}}
 @media(max-width:900px){.hero-copy-grid{gap:3vw}.hero-copy-grid h1,.hero-display{font-size:clamp(3.2rem,7vw,5.6rem)}.services-section{grid-template-columns:1fr;gap:55px}.services-title h2{max-width:700px}.dental-wordmark{font-size:23vw}}
 @media(max-width:760px){
  .implant-canvas{inset:74px 0 0;opacity:.75}
