@@ -25,10 +25,10 @@ function LoadedImplant(){const gltf=useGLTF("/models/implant.glb");const clone=u
 class ModelBoundary extends Component<{children:ReactNode},{failed:boolean}>{state={failed:false};static getDerivedStateFromError(){return {failed:true};}render(){return this.state.failed?<ProceduralImplant/>:this.props.children;}}
 function ImplantRig({rigRef,reduced}:{rigRef:React.RefObject<THREE.Group|null>;reduced:boolean}){
   const inner=useRef<THREE.Group>(null);
-  useFrame((state,delta)=>{if(!inner.current||reduced)return;inner.current.rotation.x+=(state.pointer.y*.1-inner.current.rotation.x)*Math.min(1,delta*1.5);inner.current.rotation.z+=(-state.pointer.x*.12-inner.current.rotation.z)*Math.min(1,delta*1.5);});
+  useFrame((state,delta)=>{if(!inner.current)return;inner.current.position.y=reduced?0:Math.sin(state.clock.elapsedTime*.65)*.045;if(reduced)return;inner.current.rotation.x+=(state.pointer.y*.1-inner.current.rotation.x)*Math.min(1,delta*1.5);inner.current.rotation.z+=(-state.pointer.x*.12-inner.current.rotation.z)*Math.min(1,delta*1.5);});
   return <group ref={rigRef}><group ref={inner}>
     <ModelBoundary><Suspense fallback={<ProceduralImplant/>}><LoadedImplant/></Suspense></ModelBoundary>
-    <mesh rotation={[Math.PI/2,0,0]} position={[0,.2,0]}><torusGeometry args={[1.08,.006,8,128]}/><meshBasicMaterial color="#a7b4c3" transparent opacity={.55}/></mesh>
+    <mesh rotation={[Math.PI/2,0,0]} position={[0,.2,0]} scale={[1.35,.62,1]}><torusGeometry args={[1.08,.006,8,128]}/><meshBasicMaterial color="#a7b4c3" transparent opacity={.55}/></mesh>
   </group></group>;
 }
 export default function ImplantExperience(){
@@ -50,7 +50,7 @@ export default function ImplantExperience(){
             ["#quality",0,0,0,0,Math.PI*2,0,1.02],["#services",-2.2,-.1,0,.25,Math.PI*2+.7,-.3,.72],
             ["#portraits",1.9,.05,0,.4,Math.PI*3,.25,.68],["#contact",0,-.4,0,0,Math.PI*4,0,.52]
           ];
-          scenes.forEach(([trigger,x,y,z,rx,ry,rz,scale])=>gsap.to(rig.current!,{position:[x,y,z],rotation:[rx,ry,rz],scale,duration:1,ease:"none",scrollTrigger:{trigger,start:"top bottom",end:"top top",scrub:1}}));
+          scenes.forEach(([trigger,x,y,z,rx,ry,rz,scale])=>gsap.to(rig.current!,{position:{x,y,z},rotation:{x:rx,y:ry,z:rz},scale,duration:1,ease:"none",scrollTrigger:{trigger,start:"top bottom",end:"top top",scrub:1}}));
         }
         if(!media.matches)gsap.fromTo(".hero-word",{yPercent:115,opacity:0},{yPercent:0,opacity:1,duration:.9,stagger:.12,ease:"power4.out",delay:.25});
         const track=document.querySelector<HTMLElement>(".partner-track"),partner=document.querySelector<HTMLElement>("#partner");
