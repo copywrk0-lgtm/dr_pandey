@@ -83,7 +83,7 @@ export default function TreatmentIndex() {
         <span className="treatment-tile-cta">EXPLORE PROCEDURE <span>↗</span></span>
       </button>)}
     </div>
-    <p className="treatment-disclaimer">3D models are illustrative educational assets. They are not diagnostic tools or exact representations of a patient's anatomy or treatment outcome.</p>
+    <p className="treatment-disclaimer">3D models are illustrative educational assets. They are not diagnostic tools or exact representations of a patient&apos;s anatomy or treatment outcome.</p>
     {selected&&<div className="treatment-modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)close();}}>
       <section className="treatment-modal" role="dialog" aria-modal="true" aria-labelledby="treatment-modal-title">
         <div className="treatment-modal-top"><span>PROCEDURE STUDY / {String(treatments.findIndex(t=>t.id===selected.id)+1).padStart(2,"0")}</span><button type="button" className="treatment-modal-close" onClick={close} aria-label="Close treatment explainer">×</button></div>
