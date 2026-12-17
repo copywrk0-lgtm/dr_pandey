@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useEffect, useState } from "react";
+import { createElement, useEffect, useState, type CSSProperties } from "react";
 import { CONTACT } from "@/lib/constants";
 import { useLanguage } from "@/components/SiteShell";
 
@@ -45,7 +45,7 @@ function ModelViewer({ treatment, compact=false }: { treatment: Treatment; compa
     "field-of-view": compact ? "30deg" : "26deg",
     "touch-action": "pan-y",
     "disable-zoom": compact,
-    style: { display:"block", width:"100%", height:compact?"148px":"100%", background:"transparent", "--poster-color":"transparent" } as React.CSSProperties,
+    style: { display:"block", width:"100%", height:compact?"148px":"100%", background:"transparent", "--poster-color":"transparent" } as CSSProperties,
   });
 }
 
