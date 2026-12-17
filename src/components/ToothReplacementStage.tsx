@@ -9,6 +9,7 @@ export function setToothStageProgress(progress: number, active: boolean) {
   stageProgress = THREE.MathUtils.clamp(progress, 0, 1);
   stageActive = active;
 }
+export function isToothStageShowing() { return stageActive && stageProgress < 0.995; }
 
 function makeToothMaterial() {
   const material = new THREE.MeshPhysicalMaterial({
@@ -46,9 +47,8 @@ vec3 decayColor = mix(enamel,yellow,smoothstep(0.0,0.42,decayMask));
 decayColor = mix(decayColor,brown,smoothstep(0.38,0.78,decayMask));
 decayColor = mix(decayColor,cavity,smoothstep(0.72,1.0,decayMask));
 diffuseColor.rgb = mix(diffuseColor.rgb,decayColor,decayMask);
-roughnessFactor = mix(roughnessFactor,0.88,decayMask);
 `
-    );
+    ).replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor,0.88,decayMask);");
     material.userData.uDecay = shader.uniforms.uDecay;
   };
   material.customProgramCacheKey = () => "tooth-decay-shader-v1";
