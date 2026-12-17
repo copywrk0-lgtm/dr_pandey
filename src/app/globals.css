@@ -1,4 +1,12 @@
 @import "tailwindcss";
+@theme inline{
+ --color-enamel:#f3f6f9;
+ --color-ink:#161d27;
+ --color-muted-ink:#8793a1;
+ --color-hairline:rgba(75,94,115,.16);
+ --color-terracotta:#63758b;
+ --font-sans:var(--font-inter);
+}
 :root{--paper:#f3f6f9;--ink:#161d27;--muted:#8793a1;--line:rgba(75,94,115,.16)}
 *{box-sizing:border-box}
 html{scroll-behavior:auto;background:var(--paper);scroll-padding-top:76px}
@@ -120,3 +128,6 @@ a{color:inherit;text-decoration:none}button,a{touch-action:manipulation}button:f
  .contact-grid p,.contact-grid a{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-word{transform:none!important;opacity:1!important}.partner-card,.portrait-card{transition:none!important}}
+
+.cta-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 17px;background:#161d27;color:#fff;font-size:10px;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
+.cta-primary:hover{background:#506174}
