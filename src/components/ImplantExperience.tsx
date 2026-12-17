@@ -8,28 +8,124 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
 function ProceduralImplant() {
-  const screw = useMemo(() => {
-    const points: THREE.Vector2[] = [new THREE.Vector2(.2,-1.5),new THREE.Vector2(.32,-1.45)];
-    for(let i=0;i<16;i++){const y=-1.4+i*.17;points.push(new THREE.Vector2(i%2===0?.43:.34,y),new THREE.Vector2(i%2===0?.43:.34,y+.06));}
-    points.push(new THREE.Vector2(.3,1.35),new THREE.Vector2(.22,1.48),new THREE.Vector2(0,1.48));
-    return new THREE.LatheGeometry(points,64);
-  },[]);
-  const crown = useMemo(()=>new THREE.LatheGeometry([new THREE.Vector2(0,1.55),new THREE.Vector2(.23,1.55),new THREE.Vector2(.34,1.68),new THREE.Vector2(.43,1.92),new THREE.Vector2(.48,2.22),new THREE.Vector2(.4,2.52),new THREE.Vector2(.27,2.72),new THREE.Vector2(.12,2.82),new THREE.Vector2(0,2.84)],64),[]);
+  const screwGeometry = useMemo(() => {
+    // A smooth, tapered titanium core with a rounded self-tapping point.
+    const profile: THREE.Vector2[] = [
+      new THREE.Vector2(0, -2.05),
+      new THREE.Vector2(0.055, -2.035),
+      new THREE.Vector2(0.105, -1.99),
+      new THREE.Vector2(0.16, -1.91),
+      new THREE.Vector2(0.205, -1.78),
+      new THREE.Vector2(0.255, -1.55),
+      new THREE.Vector2(0.305, -1.22),
+      new THREE.Vector2(0.35, -0.82),
+      new THREE.Vector2(0.385, -0.38),
+      new THREE.Vector2(0.4, 0.08),
+      new THREE.Vector2(0.39, 0.2),
+      new THREE.Vector2(0, 0.2)
+    ];
+    return new THREE.LatheGeometry(profile, 96);
+  }, []);
+
+  const threadGeometry = useMemo(() => {
+    // One continuous, fine helical crest follows the taper of the screw.
+    const turns = 18;
+    const samples = turns * 48;
+    const points: THREE.Vector3[] = [];
+    for (let i = 0; i <= samples; i++) {
+      const t = i / samples;
+      const y = -1.88 + t * 2.0;
+      const radius = 0.17 + t * 0.205 + 0.018 * Math.sin(Math.PI * t);
+      const angle = t * turns * Math.PI * 2;
+      points.push(new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius));
+    }
+    const curve = new THREE.CatmullRomCurve3(points);
+    return new THREE.TubeGeometry(curve, samples, 0.027, 8, false);
+  }, []);
+
+  const crownCeramic = useMemo(() => new THREE.MeshPhysicalMaterial({
+    color: "#f3eee4",
+    roughness: 0.15,
+    metalness: 0,
+    clearcoat: 1,
+    clearcoatRoughness: 0.08
+  }), []);
+
+  const titanium = useMemo(() => new THREE.MeshPhysicalMaterial({
+    color: "#aeb9c5",
+    metalness: 1,
+    roughness: 0.3
+  }), []);
+
+  const crownBase = useMemo(() => new THREE.LatheGeometry([
+    new THREE.Vector2(0, 0.56),
+    new THREE.Vector2(0.24, 0.56),
+    new THREE.Vector2(0.34, 0.62),
+    new THREE.Vector2(0.43, 0.76),
+    new THREE.Vector2(0.49, 0.96),
+    new THREE.Vector2(0.52, 1.17),
+    new THREE.Vector2(0.49, 1.38),
+    new THREE.Vector2(0.42, 1.55),
+    new THREE.Vector2(0.3, 1.67),
+    new THREE.Vector2(0.16, 1.72),
+    new THREE.Vector2(0, 1.72)
+  ], 64), []);
+
   return <group>
-    <mesh geometry={screw} castShadow><meshPhysicalMaterial color="#aeb9c5" metalness={1} roughness={.25}/></mesh>
-    <mesh position={[0,1.5,0]}><cylinderGeometry args={[.25,.28,.16,48]}/><meshPhysicalMaterial color="#c5cbd2" metalness={1} roughness={.2}/></mesh>
-    <mesh geometry={crown} castShadow><meshPhysicalMaterial color="#f5f6f7" roughness={.2} clearcoat={1} clearcoatRoughness={.08}/></mesh>
+    {/* Screw: tapered titanium fixture, fine helical thread and rounded tip. */}
+    <mesh geometry={screwGeometry} material={titanium} castShadow receiveShadow />
+    <mesh geometry={threadGeometry} material={titanium} castShadow receiveShadow />
+
+    {/* Abutment: short machined collar between fixture and crown. */}
+    <mesh position={[0, 0.39, 0]} castShadow>
+      <cylinderGeometry args={[0.22, 0.25, 0.38, 48]} />
+      <meshPhysicalMaterial color="#bdc6ce" metalness={1} roughness={0.28} />
+    </mesh>
+    <mesh position={[0, 0.57, 0]}>
+      <cylinderGeometry args={[0.28, 0.28, 0.055, 48]} />
+      <meshPhysicalMaterial color="#aeb9c5" metalness={1} roughness={0.3} />
+    </mesh>
+
+    {/* Crown: rounded molar body with four soft, individual cusp forms. */}
+    <group>
+      <mesh geometry={crownBase} material={crownCeramic} castShadow receiveShadow />
+      {[
+        [-0.205, 1.61, -0.19],
+        [0.205, 1.61, -0.19],
+        [-0.205, 1.61, 0.19],
+        [0.205, 1.61, 0.19]
+      ].map(([x, y, z], index) => (
+        <mesh key={index} position={[x, y, z]} scale={[0.205, 0.19, 0.205]} material={crownCeramic} castShadow>
+          <sphereGeometry args={[1, 32, 24]} />
+        </mesh>
+      ))}
+    </group>
   </group>;
 }
 function LoadedImplant(){const gltf=useGLTF("/models/implant.glb");const clone=useMemo(()=>gltf.scene.clone(true),[gltf.scene]);return <primitive object={clone} scale={1.2}/>;}
 class ModelBoundary extends Component<{children:ReactNode},{failed:boolean}>{state={failed:false};static getDerivedStateFromError(){return {failed:true};}render(){return this.state.failed?<ProceduralImplant/>:this.props.children;}}
 function ImplantRig({rigRef,reduced}:{rigRef:React.RefObject<THREE.Group|null>;reduced:boolean}){
   const inner=useRef<THREE.Group>(null);
-  useFrame((state,delta)=>{if(!inner.current)return;inner.current.position.y=reduced?0:Math.sin(state.clock.elapsedTime*.65)*.045;if(reduced)return;inner.current.rotation.x+=(state.pointer.y*.1-inner.current.rotation.x)*Math.min(1,delta*1.5);inner.current.rotation.z+=(-state.pointer.x*.12-inner.current.rotation.z)*Math.min(1,delta*1.5);});
-  return <group ref={rigRef}><group ref={inner}>
-    <ModelBoundary><Suspense fallback={<ProceduralImplant/>}><LoadedImplant/></Suspense></ModelBoundary>
-    <mesh rotation={[Math.PI/2,0,0]} position={[0,.2,0]} scale={[1.35,.62,1]}><torusGeometry args={[1.08,.006,8,128]}/><meshBasicMaterial color="#a7b4c3" transparent opacity={.55}/></mesh>
-  </group></group>;
+  const orbit=useRef<THREE.Group>(null);
+  useFrame((state,delta)=>{
+    if(orbit.current&&!reduced)orbit.current.rotation.y+=delta*0.075;
+    if(!inner.current)return;
+    inner.current.position.y=reduced?0:Math.sin(state.clock.elapsedTime*.65)*.025;
+    if(reduced)return;
+    inner.current.rotation.x+=(state.pointer.y*.045-inner.current.rotation.x)*Math.min(1,delta*1.2);
+    inner.current.rotation.z+=(-state.pointer.x*.055-inner.current.rotation.z)*Math.min(1,delta*1.2);
+  });
+  return <group ref={rigRef} scale={0.6}>
+    <group ref={inner}>
+      <ModelBoundary><Suspense fallback={<ProceduralImplant/>}><LoadedImplant/></Suspense></ModelBoundary>
+      <group ref={orbit} rotation={[THREE.MathUtils.degToRad(70),0,0]}>
+        <mesh scale={[1.35,0.62,1]}>
+          <torusGeometry args={[1.08,.004,8,160]}/>
+          <meshBasicMaterial color="#9eacbb" transparent opacity={.3} depthWrite={false}/>
+        </mesh>
+      </group>
+    </group>
+  </group>;
 }
 export default function ImplantExperience(){
   const rig=useRef<THREE.Group|null>(null);const [reduced,setReduced]=useState(false);const [loading,setLoading]=useState(true);
@@ -46,9 +142,9 @@ export default function ImplantExperience(){
       ctx=gsap.context(()=>{
         if(!media.matches&&rig.current){
           const scenes:[string,number,number,number,number,number,number,number][]=[
-            ["#partner",-2,0,0,.15,1.25,-.25,.78],["#numbers",2.1,0,0,.4,2.3,.15,.68],
-            ["#quality",0,0,0,0,Math.PI*2,0,1.02],["#services",-2.2,-.1,0,.25,Math.PI*2+.7,-.3,.72],
-            ["#portraits",1.9,.05,0,.4,Math.PI*3,.25,.68],["#contact",0,-.4,0,0,Math.PI*4,0,.52]
+            ["#partner",2.25,0,0,.15,1.25,-.25,.6],["#numbers",2.15,0,0,.4,2.3,.15,.48],
+            ["#quality",0,0,0,0,Math.PI*2,0,.6],["#services",2.25,-.1,0,.25,Math.PI*2+.7,-.3,.48],
+            ["#portraits",1.9,.05,0,.4,Math.PI*3,.25,.48],["#contact",0,-.4,0,0,Math.PI*4,0,.4]
           ];
           scenes.forEach(([trigger,x,y,z,rx,ry,rz,scale])=>{const timeline=gsap.timeline({scrollTrigger:{trigger,start:"top bottom",end:"top top",scrub:1}});timeline.to(rig.current!.position,{x,y,z,duration:1,ease:"none"},0).to(rig.current!.rotation,{x:rx,y:ry,z:rz,duration:1,ease:"none"},0).to(rig.current!.scale,{x:scale,y:scale,z:scale,duration:1,ease:"none"},0);});
         }
