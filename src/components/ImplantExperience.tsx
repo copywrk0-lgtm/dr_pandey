@@ -35,7 +35,7 @@ function ProceduralImplant() {
     for (let i = 0; i <= samples; i++) {
       const t = i / samples;
       const y = -1.88 + t * 2.0;
-      const radius = 0.17 + t * 0.205 + 0.018 * Math.sin(Math.PI * t);
+      const radius = 0.18 + t * 0.22 + 0.012 * Math.sin(Math.PI * t);
       const angle = t * turns * Math.PI * 2;
       points.push(new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius));
     }
@@ -143,7 +143,7 @@ export default function ImplantExperience(){
         if(!media.matches&&rig.current){
           const scenes:[string,number,number,number,number,number,number,number][]=[
             ["#partner",2.25,0,0,.15,1.25,-.25,.6],["#numbers",2.15,0,0,.4,2.3,.15,.48],
-            ["#quality",0,0,0,0,Math.PI*2,0,.6],["#services",2.25,-.1,0,.25,Math.PI*2+.7,-.3,.48],
+            ["#quality",0,0,0,0,Math.PI*2,0,.6],["#services",3.25,-.1,0,.25,Math.PI*2+.7,-.3,.48],
             ["#portraits",1.9,.05,0,.4,Math.PI*3,.25,.48],["#contact",0,-.4,0,0,Math.PI*4,0,.4]
           ];
           scenes.forEach(([trigger,x,y,z,rx,ry,rz,scale])=>{const timeline=gsap.timeline({scrollTrigger:{trigger,start:"top bottom",end:"top top",scrub:1}});timeline.to(rig.current!.position,{x,y,z,duration:1,ease:"none"},0).to(rig.current!.rotation,{x:rx,y:ry,z:rz,duration:1,ease:"none"},0).to(rig.current!.scale,{x:scale,y:scale,z:scale,duration:1,ease:"none"},0);});
