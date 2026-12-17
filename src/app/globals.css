@@ -141,3 +141,59 @@ input, textarea, select { border-radius:0; }
 @media(max-width:1100px){.treatment-card-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.treatment-tile{min-height:238px}}
 @media(max-width:760px){.treatment-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.treatment-tile{min-height:220px;padding:9px}.treatment-tile-art{height:145px;min-height:145px}.treatment-tile-art model-viewer{height:145px}.treatment-tile-title{font-size:10px}.treatment-tile-cta{font-size:6px}.treatment-modal-body{grid-template-columns:1fr;gap:17px}.treatment-model-wrap{min-height:310px}.treatment-model-wrap model-viewer{height:310px}.treatment-model-source{right:9px;bottom:9px}.treatment-explainer{padding:0}.treatment-modal{padding:15px 14px 13px}}
 @media(max-width:380px){.treatment-tile-art,.treatment-tile-art model-viewer{height:125px;min-height:125px}.treatment-tile{min-height:204px}}
+
+
+/* Calm, welcoming clinic palette */
+:root {
+  --enamel: #FAF8F2;
+  --ink: #263B34;
+  --terracotta: #B9785F;
+  --hairline: #E5DED2;
+  --muted-ink: #77827A;
+  --surface: #F0F2E9;
+}
+html,body{background:var(--enamel);color:var(--ink)}
+::selection{background:#C7D5C7;color:#263B34}
+.cta-primary{background:#B9785F;color:#fff}
+.cta-primary:hover{background:#314B40}
+.cta-secondary{border-color:#D8DED2;color:#314B40}
+.cta-secondary:hover{border-color:#9CAF9E;background:#F0F2E9}
+.tooth-stage{background:linear-gradient(145deg,#F1F3EA,#F7EEE5);border-color:#E5DED2}
+.case-placeholder{background:repeating-linear-gradient(135deg,#E8EDE4 0 10px,#F2F2E9 10px 20px)}
+
+/* Unify the treatment index with the softer site palette */
+.treatment-index{background:linear-gradient(135deg,#F3F5EE 0%,#F8F3EC 52%,#EEF3ED 100%);color:#31463D}
+.treatment-index-head h2{color:#2D443A}
+.treatment-index-head>p{color:#78857C}
+.treatment-kicker{color:#87988A}
+.treatment-tile{border-color:#E1E7DC;background:rgba(255,255,252,.92);color:#30453B;box-shadow:0 4px 16px rgba(48,69,59,.035)}
+.treatment-tile:before{background:linear-gradient(90deg,#B8C9B6,#E7D7C9)}
+.treatment-tile:hover{border-color:#B8CBB9;background:#fff;box-shadow:0 14px 32px rgba(54,82,67,.09)}
+.treatment-tile-art{background:radial-gradient(ellipse at 50% 45%,#fff 0%,#F7F8F2 62%,#EDF1E9 100%)}
+.treatment-tile-art model-viewer{--poster-color:transparent}
+.treatment-tile-index{color:#A0ADA0}
+.treatment-tile-open{border-color:#E0E7DC;background:#fff;color:#60766A}
+.treatment-tile-title{color:#31483D}
+.treatment-tile-cta{border-color:#E8EAE2;color:#8B978C}
+.treatment-tile-cta span{color:#B9785F}
+.treatment-disclaimer{color:#89948A}
+.treatment-modal-backdrop{background:rgba(35,53,44,.55)}
+.treatment-modal{background:#FCFBF7;border-color:#E8E4DA}
+.treatment-modal-top{border-color:#E8E4DA;color:#849187}
+.treatment-modal-close{border-color:#E4E8DF;background:#fff;color:#40564A}
+.treatment-modal-body{border-color:#E8E4DA}
+.treatment-model-wrap{background:radial-gradient(ellipse at 50% 45%,#fff 0%,#F5F6EF 60%,#EAF0E7 100%);border-color:#E1E8DE}
+.treatment-model-hint,.treatment-model-source{background:rgba(255,255,250,.88);color:#829087}
+.treatment-explainer h3{color:#2D443A}
+.treatment-modal-description{color:#78857C}
+.treatment-steps{border-color:#E7E9E0}
+.treatment-step{border-color:#E7E9E0;color:#87938A}
+.treatment-step strong{color:#53665A}
+.treatment-step small{color:#849087}
+.treatment-step i{color:#A5B8A3}
+.treatment-step.is-active>span:first-child,.treatment-step.is-active i{color:#B9785F}
+.treatment-step.is-active strong{color:#2D443A}
+.treatment-enquire{background:#B9785F;color:#fff}
+.treatment-enquire:hover{background:#314B40}
+.treatment-modal-note{border-color:#E7E9E0;color:#929C92}
+@media(prefers-reduced-motion:reduce){.treatment-tile,.treatment-tile-open,.treatment-enquire{transition:none}}
