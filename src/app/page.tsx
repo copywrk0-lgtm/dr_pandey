@@ -40,6 +40,7 @@ export default function Home(){
     <p className="tooth-stage-note">Illustrative. Treatment depends on individual assessment.</p>
    </div>
    <div className="tooth-stage-progress" aria-hidden="true"><span className="tooth-progress-track"><i/></span><div className="tooth-progress-labels"><span>01</span><span>02</span><span>03</span><span>04</span></div></div>
+   <output className="tooth-debug-readout" data-tooth-debug aria-live="off">0.00</output>{/* REMOVE DEBUG */}
   </section>
   {/* Reminder: add only clinic-verified experience, location-count and certification claims. */}
   <section id="partner" className="partner-section">
