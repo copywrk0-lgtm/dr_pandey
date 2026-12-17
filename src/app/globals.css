@@ -263,3 +263,8 @@ html, body, main, section, .tooth-stage, .case-placeholder,
  .tooth-anatomy-part p{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){.tooth-anatomy-viewer model-viewer{--poster-color:#fff}}
+
+
+.tooth-anatomy-viewer{isolation:isolate}
+.tooth-anatomy-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;z-index:0}
+.tooth-anatomy-viewer model-viewer{position:relative;z-index:1;background:transparent!important}
