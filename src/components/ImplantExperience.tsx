@@ -50,13 +50,13 @@ export default function ImplantExperience(){
             ["#quality",0,0,0,0,Math.PI*2,0,1.02],["#services",-2.2,-.1,0,.25,Math.PI*2+.7,-.3,.72],
             ["#portraits",1.9,.05,0,.4,Math.PI*3,.25,.68],["#contact",0,-.4,0,0,Math.PI*4,0,.52]
           ];
-          scenes.forEach(([trigger,x,y,z,rx,ry,rz,scale])=>gsap.to(rig.current!,{position:{x,y,z},rotation:{x:rx,y:ry,z:rz},scale,duration:1,ease:"none",scrollTrigger:{trigger,start:"top bottom",end:"top top",scrub:1}}));
+          scenes.forEach(([trigger,x,y,z,rx,ry,rz,scale])=>{const timeline=gsap.timeline({scrollTrigger:{trigger,start:"top bottom",end:"top top",scrub:1}});timeline.to(rig.current!.position,{x,y,z,duration:1,ease:"none"},0).to(rig.current!.rotation,{x:rx,y:ry,z:rz,duration:1,ease:"none"},0).to(rig.current!,{scale,duration:1,ease:"none"},0);});
         }
         if(!media.matches)gsap.fromTo(".hero-word",{yPercent:115,opacity:0},{yPercent:0,opacity:1,duration:.9,stagger:.12,ease:"power4.out",delay:.25});
         const track=document.querySelector<HTMLElement>(".partner-track"),partner=document.querySelector<HTMLElement>("#partner");
         if(track&&partner&&!window.matchMedia("(max-width:760px)").matches&&!media.matches){
           const distance=()=>Math.max(0,track.scrollWidth-window.innerWidth+window.innerWidth*.16);
-          gsap.to(track,{x:()=>-distance(),ease:"none",scrollTrigger:{trigger:partner,start:"top top",end:()=>"+="+distance(),pin:true,scrub:1,invalidateOnRefresh:true}});
+          gsap.to(track,{x:()=>-distance(),ease:"none",scrollTrigger:{trigger:partner,start:"top top",end:()=>"+="+distance(),pin:true,scrub:1,invalidateOnRefresh:true,onUpdate:(self)=>{const active=Math.min(4,Math.floor(self.progress*5));track.querySelectorAll<HTMLElement>(".partner-card").forEach((card,index)=>card.classList.toggle("is-active",index===active));}}});
         }
         document.querySelectorAll<HTMLElement>("[data-counter]").forEach(el=>{const target=Number(el.dataset.counter||0),obj={value:0};gsap.to(obj,{value:target,duration:1.5,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 85%",once:true},onUpdate:()=>{el.textContent=String(Math.round(obj.value)).padStart(2,"0");}});});
         if(!media.matches){gsap.fromTo(".portrait-card",{y:90},{y:0,stagger:.12,ease:"none",scrollTrigger:{trigger:"#portraits",start:"top 75%",end:"center center",scrub:1}});gsap.fromTo(".quality-word",{y:45,opacity:.2},{y:0,opacity:1,stagger:.18,ease:"none",scrollTrigger:{trigger:"#quality",start:"top 70%",end:"center center",scrub:1}});}
