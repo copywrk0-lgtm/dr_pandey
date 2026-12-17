@@ -6,7 +6,7 @@ import * as THREE from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import ToothReplacementStage, { getToothStageProgress, isToothStageShowing, setToothStageProgress } from "@/components/ToothReplacementStage";
+import ToothReplacementStage, { getToothStageProgress, isToothStageActive, setToothStageProgress } from "@/components/ToothReplacementStage";
 
 function createThreadMaps() {
   const width = 256, height = 1024;
@@ -136,7 +136,7 @@ function ImplantRig({rigRef,reduced,mobile}:{rigRef:React.RefObject<THREE.Group|
   useFrame((state,delta)=>{
     if(orbit.current&&!reduced)orbit.current.rotation.y+=delta*0.075;
     if(rigRef.current){
-      const fade=THREE.MathUtils.clamp((getToothStageProgress()-.9)/.1,0,1);
+      const fade=isToothStageActive()?THREE.MathUtils.clamp((getToothStageProgress()-.9)/.1,0,1):1;
       rigRef.current.traverse((node)=>{
         if(!(node instanceof THREE.Mesh))return;
         const materials=Array.isArray(node.material)?node.material:[node.material];
