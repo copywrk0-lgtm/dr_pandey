@@ -1,4 +1,44 @@
 "use client";
+function createThreadMaps() {
+  const width = 256, height = 1024;
+  const heightCanvas = document.createElement("canvas");
+  heightCanvas.width = width; heightCanvas.height = height;
+  const hctx = heightCanvas.getContext("2d");
+  if (!hctx) throw new Error("Canvas texture context unavailable");
+  const image = hctx.createImageData(width, height);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const phase = ((y / height * 22) + (x / width * Math.tan(THREE.MathUtils.degToRad(25)) * 22) + 1) % 1;
+    const edge = Math.min(phase, 1 - phase);
+    const value = edge < 0.22 ? 224 : 112;
+    const p = (y * width + x) * 4;
+    image.data[p] = value; image.data[p + 1] = value; image.data[p + 2] = value; image.data[p + 3] = 255;
+  }
+  hctx.putImageData(image, 0, 0);
+  const bump = new THREE.CanvasTexture(heightCanvas);
+  bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
+  bump.repeat.set(1, 1); bump.colorSpace = THREE.NoColorSpace; bump.needsUpdate = true;
+  const normalCanvas = document.createElement("canvas");
+  normalCanvas.width = width; normalCanvas.height = height;
+  const nctx = normalCanvas.getContext("2d");
+  if (!nctx) throw new Error("Normal texture context unavailable");
+  const normalImage = nctx.createImageData(width, height);
+  const sample = (x: number, y: number) => image.data[(((y + height) % height) * width + ((x + width) % width)) * 4] / 255;
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const nx = -(sample(x + 1, y) - sample(x - 1, y)) * 3.2;
+    const ny = -(sample(x, y + 1) - sample(x, y - 1)) * 3.2;
+    const nz = 1, length = Math.sqrt(nx * nx + ny * ny + nz * nz);
+    const p = (y * width + x) * 4;
+    normalImage.data[p] = (nx / length * .5 + .5) * 255;
+    normalImage.data[p + 1] = (ny / length * .5 + .5) * 255;
+    normalImage.data[p + 2] = (nz / length * .5 + .5) * 255;
+    normalImage.data[p + 3] = 255;
+  }
+  nctx.putImageData(normalImage, 0, 0);
+  const normal = new THREE.CanvasTexture(normalCanvas);
+  normal.wrapS = normal.wrapT = THREE.RepeatWrapping;
+  normal.repeat.set(1, 1); normal.colorSpace = THREE.NoColorSpace; normal.needsUpdate = true;
+  return { bump, normal };
+  }
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Environment, useGLTF } from "@react-three/drei";
 import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -27,46 +67,7 @@ function ProceduralImplant() {
     return new THREE.LatheGeometry(profile, 96);
   }, []);
 
-  const threadMaps = useMemo(() => {
-    const width = 256, height = 1024;
-    const heightCanvas = document.createElement("canvas");
-    heightCanvas.width = width; heightCanvas.height = height;
-    const hctx = heightCanvas.getContext("2d");
-    if (!hctx) throw new Error("Canvas texture context unavailable");
-    const image = hctx.createImageData(width, height);
-    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-      const phase = ((y / height * 22) + (x / width * Math.tan(THREE.MathUtils.degToRad(25)) * 22) + 1) % 1;
-      const edge = Math.min(phase, 1 - phase);
-      const value = edge < 0.22 ? 224 : 112;
-      const p = (y * width + x) * 4;
-      image.data[p] = value; image.data[p + 1] = value; image.data[p + 2] = value; image.data[p + 3] = 255;
-    }
-    hctx.putImageData(image, 0, 0);
-    const bump = new THREE.CanvasTexture(heightCanvas);
-    bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
-    bump.repeat.set(1, 1); bump.colorSpace = THREE.NoColorSpace; bump.needsUpdate = true;
-    const normalCanvas = document.createElement("canvas");
-    normalCanvas.width = width; normalCanvas.height = height;
-    const nctx = normalCanvas.getContext("2d");
-    if (!nctx) throw new Error("Normal texture context unavailable");
-    const normalImage = nctx.createImageData(width, height);
-    const sample = (x: number, y: number) => image.data[(((y + height) % height) * width + ((x + width) % width)) * 4] / 255;
-    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-      const nx = -(sample(x + 1, y) - sample(x - 1, y)) * 3.2;
-      const ny = -(sample(x, y + 1) - sample(x, y - 1)) * 3.2;
-      const nz = 1, length = Math.sqrt(nx * nx + ny * ny + nz * nz);
-      const p = (y * width + x) * 4;
-      normalImage.data[p] = (nx / length * .5 + .5) * 255;
-      normalImage.data[p + 1] = (ny / length * .5 + .5) * 255;
-      normalImage.data[p + 2] = (nz / length * .5 + .5) * 255;
-      normalImage.data[p + 3] = 255;
-    }
-    nctx.putImageData(normalImage, 0, 0);
-    const normal = new THREE.CanvasTexture(normalCanvas);
-    normal.wrapS = normal.wrapT = THREE.RepeatWrapping;
-    normal.repeat.set(1, 1); normal.colorSpace = THREE.NoColorSpace; normal.needsUpdate = true;
-    return { bump, normal };
-  }, []);
+  const threadMaps = useMemo(createThreadMaps, []);
 
   const crownCeramic = useMemo(() => new THREE.MeshPhysicalMaterial({
     color: "#f3eee4",
@@ -97,7 +98,7 @@ function ProceduralImplant() {
   ], 64), []);
 
   return <group>
-    {/* Screw: tapered titanium fixture, fine helical thread and rounded tip. */}
+    {/* Screw: tapered titanium fixture with diagonal canvas thread relief. */}
     <mesh geometry={screwGeometry} material={titanium} castShadow receiveShadow />
 
     {/* Abutment: short machined collar between fixture and crown. */}
@@ -110,11 +111,11 @@ function ProceduralImplant() {
       <meshPhysicalMaterial color="#aeb9c5" metalness={1} roughness={0.3} />
     </mesh>
 
-    {/* Crown: rounded molar body with four soft, individual cusp forms. */}
-    <group>
+    {/* Crown: narrower ceramic body with four low cusps and a shallow central groove. */}
+    <group scale={[0.92, 1, 0.92]}>
       <mesh geometry={crownBase} material={crownCeramic} castShadow receiveShadow />
       {[
-        [-0.205, 1.61, -0.19],
+        [-0.205, 1.625, -0.19],
         [0.205, 1.625, -0.19],
         [-0.205, 1.625, 0.19],
         [0.205, 1.625, 0.19]
@@ -129,7 +130,7 @@ function ProceduralImplant() {
     </group>
   </group>;
 }
-function LoadedImplant(){const gltf=useGLTF("/models/implant.glb");const clone=useMemo(()=>{const root=gltf.scene.clone(true);root.traverse((node)=>{if(!(node instanceof THREE.Mesh))return;const materialName=Array.isArray(node.material)?node.material.map(m=>m.name).join(" "):node.material.name;const name=(node.name+" "+materialName).toLowerCase();if(/screw|fixture|implant.?body|thread/.test(name)){const source=Array.isArray(node.material)?node.material[0]:node.material;const material=source.clone() as THREE.MeshPhysicalMaterial;material.color.set("#aeb9c5");material.metalness=1;material.bumpMap=threadMaps.bump;material.bumpScale=1.2;material.normalMap=threadMaps.normal;material.normalScale.set(1.2,1.2);material.needsUpdate=true;node.material=material;}});return root;},[gltf.scene]);return <primitive object={clone} scale={1.2}/>;}
+function LoadedImplant(){const gltf=useGLTF("/models/implant.glb");const threadMaps=useMemo(createThreadMaps,[]);const clone=useMemo(()=>{const root=gltf.scene.clone(true);root.traverse((node)=>{if(!(node instanceof THREE.Mesh))return;const source=Array.isArray(node.material)?node.material[0]:node.material;const name=(node.name+" "+source.name).toLowerCase();if(/screw|fixture|implant.?body|thread/.test(name)||("metalness" in source && Number(source.metalness)>.5)){const material=source.clone() as THREE.MeshPhysicalMaterial;material.color.set("#aeb9c5");material.metalness=1;material.bumpMap=threadMaps.bump;material.bumpScale=1.2;material.normalMap=threadMaps.normal;material.normalScale.set(1.2,1.2);material.needsUpdate=true;node.material=material;}});return root;},[gltf.scene,threadMaps]);return <primitive object={clone} scale={1.2}/>;}
 class ModelBoundary extends Component<{children:ReactNode},{failed:boolean}>{state={failed:false};static getDerivedStateFromError(){return {failed:true};}render(){return this.state.failed?<ProceduralImplant/>:this.props.children;}}
 function ImplantRig({rigRef,reduced,mobile}:{rigRef:React.RefObject<THREE.Group|null>;reduced:boolean;mobile:boolean}){
   const inner=useRef<THREE.Group>(null);
