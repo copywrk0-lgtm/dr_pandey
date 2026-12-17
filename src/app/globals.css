@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --enamel: #F3EEE4;
-  --ink: #14201C;
-  --terracotta: #C8553D;
-  --hairline: #CFC6B4;
-  --muted-ink: #696B61;
-  --surface: #EBE5D9;
+  --enamel: #f7f7f5;
+  --ink: #242831;
+  --terracotta: #7d8797;
+  --hairline: #dfe2e7;
+  --muted-ink: #737985;
+  --surface: #eef0f4;
+  --lavender: #f0f0f6;
+  --ice: #e9edf3;
+  --metal: #9aa4b2;
 }
 
 @theme inline {
@@ -23,21 +26,12 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--enamel); scroll-padding-top: 90px; }
-body {
-  margin: 0;
-  background: var(--enamel);
-  color: var(--ink);
-  font-family: var(--font-inter), Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-::selection { background: var(--terracotta); color: var(--enamel); }
+body { margin: 0; background: var(--enamel); color: var(--ink); font-family: var(--font-inter), Arial, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: #dce1eb; color: var(--ink); }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
-button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-  outline: 2px solid var(--terracotta); outline-offset: 4px;
-}
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid #697789; outline-offset: 4px; }
 img, svg { display: block; max-width: 100%; }
 .display-font { font-family: var(--font-newsreader), Georgia, serif; }
 .hindi-font { font-family: var(--font-noto-devanagari), sans-serif; }
@@ -45,19 +39,88 @@ img, svg { display: block; max-width: 100%; }
 .section-wrap { width: min(100% - 40px, 1320px); margin-inline: auto; }
 .eyebrow { font-size: 10px; font-weight: 650; letter-spacing: .19em; text-transform: uppercase; }
 .plate-number { font-variant-numeric: tabular-nums; letter-spacing: .12em; }
-.cta-primary { display:inline-flex; min-height:48px; align-items:center; justify-content:center; gap:10px; padding:0 20px; background:var(--terracotta); color:var(--enamel); font-size:11px; font-weight:650; letter-spacing:.09em; text-transform:uppercase; transition:background .2s ease; }
-.cta-primary:hover { background:var(--ink); }
+.cta-primary { display:inline-flex; min-height:48px; align-items:center; justify-content:center; gap:10px; padding:0 20px; background:var(--ink); color:#fff; font-size:11px; font-weight:650; letter-spacing:.09em; text-transform:uppercase; transition:background .2s ease; }
+.cta-primary:hover { background:#586476; }
 .cta-secondary { display:inline-flex; min-height:48px; align-items:center; justify-content:center; gap:10px; padding:0 20px; border:1px solid var(--hairline); font-size:11px; font-weight:650; letter-spacing:.09em; text-transform:uppercase; transition:border-color .2s ease, background .2s ease; }
 .cta-secondary:hover { border-color:var(--ink); background:var(--surface); }
 .annotation { font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted-ink); }
 .measure-ticks { background:repeating-linear-gradient(to right, var(--hairline) 0 1px, transparent 1px 12px); height:8px; }
 .reveal { opacity:1; transform:none; }
 .no-js .reveal { opacity:1; transform:none; }
-.tooth-stage { background: #EBE5D9; }
+.tooth-stage { background:var(--surface); }
 .tooth-svg { width:100%; height:auto; overflow:visible; }
-.case-placeholder { background: repeating-linear-gradient(135deg, #e7dfd2 0 10px, #eee8dd 10px 20px); }
+.case-placeholder { background:repeating-linear-gradient(135deg,#e7e9ee 0 10px,#f2f3f6 10px 20px); }
 input, textarea, select { border-radius:0; }
-@media (min-width: 768px) { .section-wrap { width: min(100% - 80px, 1320px); } }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+.implant-site { overflow:clip; }
+.implant-hero { position:relative; display:grid; grid-template-columns:minmax(0,.92fr) minmax(420px,1.08fr); align-items:center; gap:clamp(30px,6vw,100px); width:min(100% - 80px,1440px); min-height:calc(100svh - 72px); margin:auto; padding:70px 0 90px; }
+.implant-hero__copy { position:relative; z-index:2; padding:30px 0 45px; }
+.implant-hero__copy .eyebrow { color:#788395; }
+.implant-display { margin:34px 0 0; max-width:720px; font-family:var(--font-newsreader),Georgia,serif; font-size:clamp(4.5rem,8.1vw,8.7rem); font-weight:350; line-height:.83; letter-spacing:-.065em; }
+.implant-display em,.implant-section-title em { color:#8b95a5; font-weight:350; }
+.implant-hero__intro { max-width:420px; margin:32px 0 0; color:var(--muted-ink); font-size:14px; line-height:1.9; }
+.implant-hero__actions { display:flex; align-items:center; flex-wrap:wrap; gap:26px; margin-top:34px; }
+.implant-button { display:inline-flex; align-items:center; gap:22px; min-height:52px; padding:0 21px; background:var(--ink); color:#fff; font-size:10px; font-weight:650; letter-spacing:.1em; text-transform:uppercase; transition:background .25s,transform .25s; }
+.implant-button:hover { background:#687487; transform:translateY(-2px); }
+.implant-button span { font-size:16px; }
+.implant-text-link { display:inline-flex; align-items:center; gap:12px; padding-bottom:5px; border-bottom:1px solid #c7ccd4; color:var(--ink); font-size:11px; font-weight:650; letter-spacing:.08em; text-transform:uppercase; }
+.implant-text-link span { color:#8b95a5; font-size:15px; }
+.implant-hero__note { display:flex; align-items:center; gap:11px; margin-top:55px; color:var(--muted-ink); font-size:10px; letter-spacing:.04em; }
+.implant-note-mark { width:7px; height:7px; border-radius:50%; background:#a2adbb; box-shadow:0 0 0 5px #e9edf2; }
+.implant-hero__visual { position:relative; display:grid; min-height:620px; place-items:center; overflow:hidden; background:radial-gradient(ellipse at 50% 43%,#fff 0%,#f2f3f6 42%,#e9ecf2 100%); border:1px solid #e5e7ec; }
+.implant-visual-top,.implant-visual-caption { position:absolute; z-index:2; left:24px; right:24px; display:flex; justify-content:space-between; gap:15px; color:#8a929e; font-size:8px; letter-spacing:.16em; }
+.implant-visual-top { top:22px; }
+.implant-visual-caption { bottom:22px; border-top:1px solid #d8dde5; padding-top:13px; }
+.implant-render { position:relative; z-index:1; width:min(82%,470px); height:auto; overflow:visible; filter:drop-shadow(0 24px 22px #8e98a51c); animation:implant-float 7s ease-in-out infinite; }
+.implant-orbit { position:absolute; left:50%; top:49%; width:76%; aspect-ratio:1; border:1px solid #aab3c0; border-radius:50%; opacity:.32; transform:translate(-50%,-50%) rotate(-24deg) scaleY(.37); }
+.implant-orbit--two { width:94%; transform:translate(-50%,-50%) rotate(58deg) scaleY(.31); opacity:.2; }
+.implant-crosshair { position:absolute; width:8px; height:8px; border:1px solid #8f9aaa; border-radius:50%; }
+.implant-crosshair--a { top:24%; right:18%; }.implant-crosshair--b { bottom:22%; left:17%; }
+.implant-visual-side { position:absolute; right:9px; top:50%; writing-mode:vertical-rl; color:#9aa2ae; font-size:7px; letter-spacing:.18em; }
+.implant-hero__bottom { position:absolute; bottom:25px; left:0; right:0; display:flex; justify-content:space-between; color:#9299a4; font-size:8px; letter-spacing:.16em; }
+.implant-intro { display:grid; grid-template-columns:1fr .8fr; gap:10vw; padding-top:130px; padding-bottom:130px; border-top:1px solid var(--hairline); }
+.implant-intro .eyebrow { color:#8590a0; }
+.implant-section-title { margin:25px 0 0; font-family:var(--font-newsreader),Georgia,serif; font-size:clamp(3.3rem,6vw,6.2rem); font-weight:350; line-height:.92; letter-spacing:-.055em; }
+.implant-intro__body { align-self:end; max-width:510px; color:var(--muted-ink); font-size:14px; line-height:1.95; }
+.implant-intro__body p+p { margin-top:18px; }
+.implant-intro__body .implant-text-link { margin-top:23px; color:var(--ink); }
+@keyframes implant-float { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-12px) rotate(1deg); } }
+@media (max-width: 900px) {
+ .implant-hero { grid-template-columns:1fr 1fr; width:min(100% - 48px,760px); gap:25px; }
+ .implant-hero__visual { min-height:530px; }
+ .implant-display { font-size:clamp(4rem,8vw,6rem); }
+ .implant-hero__bottom { bottom:17px; }
 }
+@media (max-width: 680px) {
+ .section-wrap { width:min(100% - 36px,1320px); }
+ .implant-hero { display:flex; flex-direction:column; align-items:stretch; width:min(100% - 36px,560px); min-height:0; padding:58px 0 76px; gap:34px; }
+ .implant-hero__copy { padding:0; }
+ .implant-display { margin-top:25px; font-size:clamp(4.2rem,17vw,6.4rem); }
+ .implant-hero__intro { margin-top:24px; font-size:13px; }
+ .implant-hero__actions { gap:18px; margin-top:26px; }
+ .implant-hero__note { margin-top:30px; font-size:9px; }
+ .implant-hero__visual { min-height:430px; }
+ .implant-visual-top,.implant-visual-caption { left:15px; right:15px; font-size:7px; }
+ .implant-render { width:88%; }
+ .implant-hero__bottom { bottom:20px; font-size:7px; }
+ .implant-intro { grid-template-columns:1fr; gap:28px; padding-top:80px; padding-bottom:80px; }
+ .implant-section-title { font-size:clamp(3.6rem,13vw,5rem); }
+}
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+@media (min-width: 768px) { .section-wrap { width:min(100% - 80px,1320px); } }
+
+.implant-feature { padding:110px 0; background:#eef0f4; border-block:1px solid var(--hairline); }
+.implant-feature__inner { display:grid; grid-template-columns:1fr 1fr; gap:clamp(45px,9vw,140px); align-items:center; }
+.implant-feature__visual { position:relative; display:grid; min-height:560px; place-items:center; overflow:hidden; background:radial-gradient(ellipse at center,#fff 0%,#f2f3f6 55%,#e5e9ef 100%); border:1px solid #e1e4ea; }
+.implant-feature__visual svg { position:relative; z-index:1; width:min(78%,390px); filter:drop-shadow(0 20px 24px #74809225); }
+.implant-feature__rings { position:absolute; width:82%; aspect-ratio:1; border:1px solid #aeb7c3; border-radius:50%; transform:scaleY(.42) rotate(-25deg); opacity:.38; }
+.implant-feature__caption { position:absolute; bottom:22px; color:#87919f; font-size:8px; letter-spacing:.17em; }
+.implant-feature__copy > .eyebrow { color:#8590a0; }
+.implant-feature__copy > p:not(.eyebrow):not(.implant-feature__disclaimer) { max-width:510px; margin-top:28px; color:var(--muted-ink); font-size:14px; line-height:1.95; }
+.implant-feature__list { margin:34px 0 28px; border-top:1px solid #d5dae2; }
+.implant-feature__list > div { display:flex; gap:20px; padding:17px 0; border-bottom:1px solid #d5dae2; }
+.implant-feature__list > div > span { padding-top:3px; color:#8994a3; font-size:10px; letter-spacing:.12em; }
+.implant-feature__list p { display:grid; gap:5px; margin:0; }
+.implant-feature__list strong { color:var(--ink); font-size:12px; font-weight:650; }
+.implant-feature__list small { color:var(--muted-ink); font-size:11px; line-height:1.6; }
+.implant-feature__disclaimer { margin-top:18px; color:#89909a; font-size:10px; line-height:1.7; }
+@media (max-width: 760px) { .implant-feature { padding:70px 0; } .implant-feature__inner { grid-template-columns:1fr; gap:40px; } .implant-feature__visual { min-height:420px; } }
