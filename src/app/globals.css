@@ -211,3 +211,26 @@ html, body { background: #FFFFFF; }
 .treatment-tile-art { background: #FFFFFF; }
 .treatment-model-wrap { background: #FFFFFF; }
 .treatment-modal { background: #FFFFFF; }
+
+
+/* Pure white surfaces throughout the clinic website */
+:root {
+  --enamel: #FFFFFF;
+  --surface: #FFFFFF;
+}
+html, body, main, section, .tooth-stage, .case-placeholder,
+.treatment-index, .treatment-tile, .treatment-tile-art,
+.treatment-model-wrap, .treatment-modal {
+  background-color: #FFFFFF;
+}
+.treatment-index,
+.treatment-tile-art,
+.treatment-model-wrap {
+  background-image: none;
+}
+.treatment-tile {
+  background: #FFFFFF;
+}
+.treatment-tile:before {
+  background: #FFFFFF;
+}
