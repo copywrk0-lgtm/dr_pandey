@@ -61,3 +61,47 @@ input, textarea, select { border-radius:0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+
+/* Treatment index — compact clinical card grid */
+.treatment-index{position:relative;z-index:2;padding:clamp(64px,8vw,112px) 0;background:linear-gradient(112deg,#f7f5f6 0%,#f1f8f8 100%);color:#20252b}
+.treatment-index-head{width:min(100% - 48px,1320px);margin:0 auto 34px;display:flex;align-items:end;justify-content:space-between;gap:32px}
+.treatment-index-head h2{margin:10px 0 0;font-size:clamp(28px,3vw,40px);line-height:1.1;font-weight:650;letter-spacing:-.045em;color:#20252b}
+.treatment-index-head>p{max-width:430px;margin:0;color:#737d84;font-size:13px;line-height:1.7}
+.treatment-kicker{margin:0;color:#71838e;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.treatment-card-grid{width:min(100% - 48px,1320px);margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 22px}
+.treatment-tile{display:flex;min-width:0;min-height:160px;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:15px 12px 17px;border:1px solid #d8e9ed;border-radius:3px;background:rgba(255,255,255,.92);color:#20252b;text-align:center;box-shadow:0 2px 8px rgba(41,73,86,.025);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.treatment-tile:hover{transform:translateY(-4px);border-color:#9dcbd4;background:#fff;box-shadow:0 12px 30px rgba(46,92,105,.1)}
+.treatment-tile-art{position:relative;display:grid;width:100%;height:82px;place-items:center}
+.treatment-glyph{display:grid;width:72px;height:72px;place-items:center;color:#614a39;font-family:Georgia,serif;font-size:49px;font-weight:400;line-height:1}
+.treatment-tile-index{position:absolute;top:0;left:0;color:#a3afb4;font-size:8px;letter-spacing:.1em}
+.treatment-tile-open{position:absolute;right:0;top:0;color:#9aa8ad;font-size:14px;opacity:0;transform:translate(-3px,3px);transition:opacity .2s,transform .2s}
+.treatment-tile:hover .treatment-tile-open{opacity:1;transform:translate(0,0)}
+.treatment-tile-title{max-width:100%;font-size:12px;font-weight:650;line-height:1.35}
+.treatment-disclaimer{width:min(100% - 48px,1320px);margin:24px auto 0;color:#8a9499;font-size:9px;line-height:1.6}
+.treatment-modal-backdrop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;background:rgba(18,27,34,.64);backdrop-filter:blur(10px)}
+.treatment-modal{width:min(1060px,100%);max-height:min(90svh,850px);overflow:auto;padding:22px 24px 18px;background:#fbfcfc;border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 100px rgba(0,0,0,.25)}
+.treatment-modal-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:15px;border-bottom:1px solid #e0e7e9;color:#7b8a91;font-size:9px;font-weight:700;letter-spacing:.17em}
+.treatment-modal-close{display:grid;width:34px;height:34px;place-items:center;border:1px solid #dce5e8;border-radius:50%;background:white;color:#34414a;font-size:22px;line-height:1}
+.treatment-modal-body{display:grid;grid-template-columns:1.04fr .96fr;gap:30px;padding:22px 0 14px}
+.treatment-model-wrap{position:relative;min-height:400px;overflow:hidden;background:#f1f6f8;border:1px solid #e2ecef}
+.treatment-model-wrap canvas{width:100%!important;height:400px!important;display:block}
+.treatment-model-hint{position:absolute;bottom:13px;left:15px;color:#8a999f;font-size:8px;letter-spacing:.13em;pointer-events:none}
+.treatment-explainer{display:flex;flex-direction:column;align-items:flex-start;padding:8px 0}
+.treatment-explainer h3{margin:9px 0 0;color:#202a30;font-size:clamp(27px,3vw,38px);font-weight:650;line-height:1.05;letter-spacing:-.05em}
+.treatment-modal-description{margin:13px 0 18px;color:#6d7b82;font-size:12px;line-height:1.7}
+.treatment-steps{width:100%;border-top:1px solid #e0e7e9}
+.treatment-step{display:grid;width:100%;grid-template-columns:26px 1fr 14px;gap:10px;align-items:start;padding:13px 0;border-bottom:1px solid #e0e7e9;background:transparent;color:#829097;text-align:left}
+.treatment-step>span:first-child{padding-top:2px;font-size:9px;letter-spacing:.08em}
+.treatment-step strong{display:block;color:#38464d;font-size:11px;font-weight:650}
+.treatment-step small{display:block;max-width:390px;margin-top:5px;color:#7d898f;font-size:10px;line-height:1.55}
+.treatment-step i{padding-top:2px;color:#9db5bd;font-size:8px;font-style:normal}
+.treatment-step.is-active>span:first-child,.treatment-step.is-active i{color:#e77d26}
+.treatment-step.is-active strong{color:#202a30}
+.treatment-enquire{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;margin-top:auto;padding:15px 17px;background:#f58a25;color:#fff;font-size:9px;font-weight:750;letter-spacing:.1em;transition:background .2s}
+.treatment-enquire:hover{background:#202a30}
+.treatment-enquire span{font-size:16px}
+.treatment-modal-note{margin:0;padding-top:13px;border-top:1px solid #e0e7e9;color:#929da2;font-size:8px;line-height:1.5}
+@media(max-width:1050px){.treatment-card-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.treatment-tile{min-height:155px}}
+@media(max-width:760px){.treatment-index{padding:62px 0}.treatment-index-head{width:calc(100% - 36px);display:block;margin-bottom:26px}.treatment-index-head>p{margin-top:12px}.treatment-card-grid{width:calc(100% - 36px);grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.treatment-tile{min-height:148px;padding:12px 9px}.treatment-tile-art{height:76px}.treatment-glyph{font-size:44px}.treatment-tile-title{font-size:11px}.treatment-disclaimer{width:calc(100% - 36px)}.treatment-modal-backdrop{padding:10px;align-items:end}.treatment-modal{max-height:92svh;padding:16px 15px 13px}.treatment-modal-body{grid-template-columns:1fr;gap:15px;padding-top:14px}.treatment-model-wrap{min-height:250px}.treatment-model-wrap canvas{height:250px!important}.treatment-explainer{padding:2px 0}.treatment-explainer h3{font-size:29px}.treatment-modal-description{margin:9px 0 12px}.treatment-step{padding:10px 0}.treatment-step small{font-size:9px}.treatment-enquire{margin-top:15px}}
+@media(prefers-reduced-motion:reduce){.treatment-tile,.treatment-tile-open,.treatment-enquire{transition:none}}
