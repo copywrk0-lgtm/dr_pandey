@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unescaped-entities */
 "use client";
 import { BUSINESS, CONTACT } from "@/lib/constants";
 import Reveal from "@/components/Reveal";
