@@ -1,5 +1,5 @@
 import { BUSINESS,CONTACT } from "@/lib/constants";
-export default function Footer(){return <footer className="cinematic-footer"><div className="section-wrap">
+export default function Footer(){return <footer id="contact" className="cinematic-footer"><div className="section-wrap">
  <div className="footer-brand-line"><span>DR. PANDEY&apos;S DENTAL HOSPITAL</span><span>UTTAM NAGAR / NEW DELHI</span></div>
  <h2 className="footer-wordmark">DENTAL<span>®</span></h2>
  <div className="footer-details">
