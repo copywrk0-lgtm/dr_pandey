@@ -197,3 +197,17 @@ html,body{background:var(--enamel);color:var(--ink)}
 .treatment-enquire:hover{background:#314B40}
 .treatment-modal-note{border-color:#E7E9E0;color:#929C92}
 @media(prefers-reduced-motion:reduce){.treatment-tile,.treatment-tile-open,.treatment-enquire{transition:none}}
+
+
+/* White-first page background */
+:root {
+  --enamel: #FFFFFF;
+  --surface: #F7F9F6;
+  --hairline: #E7EBE5;
+}
+html, body { background: #FFFFFF; }
+.tooth-stage { background: #FFFFFF; }
+.treatment-index { background: #FFFFFF; }
+.treatment-tile-art { background: #FFFFFF; }
+.treatment-model-wrap { background: #FFFFFF; }
+.treatment-modal { background: #FFFFFF; }
