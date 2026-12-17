@@ -3,7 +3,6 @@
 import { createElement, useEffect, type CSSProperties } from "react";
 
 const MODEL = "https://grab3d.com/dl/human-tooth/human-tooth-light.glb";
-const POSTER = "https://grab3d.com/m/human-tooth/human-tooth-3d-model.webp";
 
 const parts = [
   ["01", "Enamel", "The translucent, mineral-rich outer shield."],
@@ -46,10 +45,8 @@ export default function ToothAnatomy3D() {
         <div className="tooth-masterpiece-aura" />
         <div className="tooth-masterpiece-orbit tooth-masterpiece-orbit-one" />
         <div className="tooth-masterpiece-orbit tooth-masterpiece-orbit-two" />
-        <img className="tooth-masterpiece-poster" src={POSTER} alt="Detailed anatomical cutaway of a healthy human molar, showing enamel, dentin, pulp, nerves, blood vessels and roots." />
         {createElement("model-viewer", {
           src: MODEL,
-          poster: POSTER,
           alt: "Interactive high-detail 3D anatomical cutaway of a healthy human molar with enamel, dentin, pulp chamber, nerves, blood vessels and roots.",
           "camera-controls": true,
           "auto-rotate": true,
