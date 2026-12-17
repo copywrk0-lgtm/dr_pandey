@@ -166,7 +166,7 @@ export default function ImplantExperience(){
     <div className="implant-loader" data-hidden={!loading}><span className="loader-mark">DP</span><span>DR. PANDEY&apos;S DENTAL HOSPITAL</span></div>
     <div className="implant-canvas" aria-hidden="true"><Canvas dpr={[1,1.5]} camera={{position:[0,0,8],fov:34}} gl={{alpha:true,antialias:true,powerPreference:"high-performance"}} onCreated={({gl})=>gl.setClearColor(0x000000,0)}>
       <ambientLight intensity={.65}/><directionalLight position={[4,6,5]} intensity={2.1} castShadow shadow-mapSize={[1024,1024]}/><spotLight position={[-4,2,4]} intensity={1.1} angle={.55} penumbra={1}/>
-      <Suspense fallback={null}><Environment preset="studio"/><ImplantRig rigRef={rig} reduced={reduced}/><ContactShadows position={[0,-2.2,0]} opacity={.2} scale={5} blur={2.8} far={4}/></Suspense>
+      <Suspense fallback={null}><Environment preset="studio"/><ImplantRig rigRef={rig} reduced={reduced}/><ContactShadows position={[0,-1.35,0]} opacity={.2} scale={5} blur={2.8} far={4}/></Suspense>
     </Canvas></div>
   </>;
 }
