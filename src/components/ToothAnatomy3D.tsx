@@ -46,6 +46,7 @@ export default function ToothAnatomy3D() {
         <span className="tooth-anatomy-quality">3D · HIGH DETAIL</span>
       </div>
       <div className="tooth-anatomy-viewer">
+        <img className="tooth-anatomy-fallback" src={POSTER} alt="" aria-hidden="true" />
         {createElement("model-viewer", {
           src: MODEL,
           alt: "High-detail cutaway 3D model of a healthy human molar showing enamel, dentin, pulp chamber, pulp horns, root canals, nerves, blood vessels, roots and gum tissue.",
