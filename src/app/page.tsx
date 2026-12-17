@@ -31,6 +31,16 @@ export default function Home(){
    </div>
    <div className="hero-foot"><span className="hero-stat"><strong>01</strong><small>PERSON-CENTRED DENTAL CARE</small></span><span>{c.schematic}</span><a href="#partner">{c.scroll} ↓</a></div>
   </section>
+  <section id="tooth-replacement" className="tooth-replacement" data-stage="0" aria-labelledby="tooth-replacement-title">
+   <div className="tooth-stage-copy">
+    <div className="tooth-caption is-active" data-tooth-caption="0"><span className="section-tag">02 / RESTORATIVE CARE</span><h2 id="tooth-replacement-title">When a tooth can&apos;t be saved</h2><p>When damage reaches beyond what restorative care can predictably preserve, extraction may be considered.</p></div>
+    <div className="tooth-caption" data-tooth-caption="1"><span className="section-tag">ASSESSMENT FIRST</span><h2>Decay can progress beneath the surface.</h2><p>A clinical assessment helps determine the extent of damage and the options available.</p></div>
+    <div className="tooth-caption" data-tooth-caption="2"><span className="section-tag">IMPLANT PLACEMENT</span><h2>A replacement root is positioned.</h2><p>A dental implant is placed in the jaw to support a replacement tooth, when clinically suitable.</p></div>
+    <div className="tooth-caption" data-tooth-caption="3"><span className="section-tag">RESTORATION</span><h2>A new tooth, planned for your bite.</h2><p>An abutment connects the implant to a custom-made crown designed around your individual needs.</p></div>
+    <p className="tooth-stage-note">Illustrative. Treatment depends on individual assessment.</p>
+   </div>
+   <div className="tooth-stage-progress" aria-hidden="true"><span className="tooth-progress-track"><i/></span><div className="tooth-progress-labels"><span>01</span><span>02</span><span>03</span><span>04</span></div></div>
+  </section>
   {/* Reminder: add only clinic-verified experience, location-count and certification claims. */}
   <section id="partner" className="partner-section">
    <div className="section-heading partner-heading"><span className="section-tag">02 / {c.partnerTag}</span><h2>{c.partnerTitle}</h2><p>{c.partnerIntro}</p></div>
