@@ -91,11 +91,10 @@ function ProceduralImplant() {
     new THREE.Vector2(0.43, 0.76),
     new THREE.Vector2(0.49, 0.96),
     new THREE.Vector2(0.52, 1.17),
-    new THREE.Vector2(0.49, 1.38),
-    new THREE.Vector2(0.42, 1.55),
-    new THREE.Vector2(0.3, 1.67),
-    new THREE.Vector2(0.16, 1.72),
-    new THREE.Vector2(0, 1.72)
+    new THREE.Vector2(0.5, 1.32),
+    new THREE.Vector2(0.45, 1.45),
+    new THREE.Vector2(0.38, 1.53),
+    new THREE.Vector2(0, 1.53)
   ], 64), []);
 
   return <group>
@@ -116,18 +115,15 @@ function ProceduralImplant() {
     <group scale={[0.92, 1, 0.92]}>
       <mesh geometry={crownBase} material={crownCeramic} castShadow receiveShadow />
       {[
-        [-0.205, 1.625, -0.19],
-        [0.205, 1.625, -0.19],
-        [-0.205, 1.625, 0.19],
-        [0.205, 1.625, 0.19]
+        [-0.19, 1.59, -0.19],
+        [0.19, 1.59, -0.19],
+        [-0.19, 1.59, 0.19],
+        [0.19, 1.59, 0.19]
       ].map(([x, y, z], index) => (
-        <mesh key={index} position={[x, y, z]} rotation={[0, Math.PI / 4, 0]} material={crownCeramic} castShadow receiveShadow>
-          <coneGeometry args={[0.19, 0.105, 4, 1]} />
+        <mesh key={index} position={[x, y, z]} scale={[0.17, 0.13, 0.17]} material={crownCeramic} castShadow receiveShadow>
+          <sphereGeometry args={[1, 32, 20]} />
         </mesh>
       ))}
-      <mesh position={[0, 1.665, 0]} scale={[0.105, 0.018, 0.105]} material={crownCeramic}>
-        <sphereGeometry args={[1, 24, 12]} />
-      </mesh>
     </group>
   </group>;
 }
