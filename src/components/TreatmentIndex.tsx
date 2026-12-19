@@ -135,7 +135,7 @@ export default function TreatmentIndex() {
     </div>
     <div className="treatment-card-grid">
       {treatments.map((t,index)=><button type="button" className="treatment-tile" key={t.id} onClick={()=>{setSelected(t);setStage(0);}}>
-        <span className="treatment-tile-art"><span className="treatment-glyph"><TreatmentGlyph id={t.id}/></span><span className="treatment-tile-index">{String(index+1).padStart(2,"0")}</span><span className="treatment-tile-open">↗</span><span className="treatment-tile-drag">3D MODEL</span></span>
+        <span className="treatment-tile-art"><span className="treatment-glyph"><TreatmentGlyph id={t.id}/></span><span className="treatment-tile-index">{String(index+1).padStart(2,"0")}</span><span className="treatment-tile-open">↗</span><span className="treatment-tile-drag">VIEW DETAILS</span></span>
         <span className="treatment-tile-title">{language==="hi"?t.hindi:t.title}</span>
         <span className="treatment-tile-cta">EXPLORE PROCEDURE <span>↗</span></span>
       </button>)}
