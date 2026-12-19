@@ -6,8 +6,8 @@ export const BUSINESS = {
   phoneRaw: "918595866434",
   hours: "Mon–Sun, 9:30 AM – 10:30 PM",
   rating: "5.0",
-  reviews: 160,
-  credentials: ["NABH accredited", "CGHS empanelled", "DGEHS empanelled"],
+  // Verify with the clinic before publishing: NABH accreditation, CGHS empanelment,
+  // DGEHS empanelment, Google rating (5.0), and the Google review count (previously stated as 160).
   treatments: [
     { id: "rct", figure: "01", en: "Root canal treatment (RCT)", hi: "रूट कैनाल उपचार (RCT)", detail: "Treatment for a tooth with infected or damaged pulp. The exact approach depends on clinical examination." },
     { id: "implants", figure: "02", en: "Dental implants", hi: "डेंटल इम्प्लांट", detail: "A treatment option for replacing missing teeth. Suitability is assessed individually." },
@@ -71,8 +71,6 @@ export const COPY = {
     send: "Continue on WhatsApp",
     disclaimer: "This form opens WhatsApp with your message. It does not confirm an appointment.",
     ratingLabel: "Google rating",
-    reviews: "reviews",
-    accreditation: "Credentials",
     consent: "Patient photos shared with consent",
     before: "Before",
     after: "After",
@@ -113,8 +111,6 @@ export const COPY = {
     send: "WhatsApp पर आगे बढ़ें",
     disclaimer: "यह फ़ॉर्म आपके संदेश के साथ WhatsApp खोलता है। इससे अपॉइंटमेंट की पुष्टि नहीं होती।",
     ratingLabel: "Google रेटिंग",
-    reviews: "रिव्यू",
-    accreditation: "मान्यताएँ",
     consent: "मरीज़ों की तस्वीरें सहमति से साझा की गई हैं",
     before: "पहले",
     after: "बाद में",
