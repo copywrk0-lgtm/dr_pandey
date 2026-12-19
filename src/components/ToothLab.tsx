@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import ToothIllustration from "@/components/ToothIllustration";
+import ToothLabAnatomy3D from "@/components/ToothLabAnatomy3D";
 import { useLanguage } from "@/components/SiteShell";
 import { COPY } from "@/lib/constants";
 
@@ -13,12 +13,13 @@ const OptionalTooth3D = dynamic(() => import("@/components/Tooth3D"), {
   loading: () => <div className="flex min-h-[380px] items-center justify-center text-xs text-muted-ink">Preparing 3D study…</div>,
 });
 
-type Stage = "decayed" | "filled" | "crowned";
+type Stage = "healthy" | "decay" | "filled" | "crowned";
 
 const stageStops = [
-  { id: "decayed" as const, progress: 0, caption: "A tooth with decay or damaged enamel." },
-  { id: "filled" as const, progress: 0.33, caption: "The affected area is cleaned and restored." },
-  { id: "crowned" as const, progress: 0.66, caption: "A crown protects and restores the tooth." },
+  { id: "healthy" as const, progress: 0, caption: "Healthy enamel protects the tooth beneath." },
+  { id: "decay" as const, progress: 0.2, caption: "Decay spreads from the grooves, dulling and weakening enamel." },
+  { id: "filled" as const, progress: 0.45, caption: "The decay is removed and the cavity is restored with a tooth-coloured filling." },
+  { id: "crowned" as const, progress: 0.7, caption: "A ceramic crown lowers into place to protect the restored tooth." },
 ];
 
 export default function ToothLab() {
@@ -31,20 +32,22 @@ export default function ToothLab() {
   const [show3D, setShow3D] = useState(false);
   const enabled3D = process.env.NEXT_PUBLIC_ENABLE_3D_TOOTH === "true";
 
-  const activeStage: Stage = p < 0.33 ? "decayed" : p < 0.66 ? "filled" : "crowned";
+  const activeStage: Stage = p < 0.2 ? "healthy" : p < 0.45 ? "decay" : p < 0.7 ? "filled" : "crowned";
   const stages: { id: Stage; label: string; number: string }[] = [
-    { id: "decayed", label: language === "hi" ? "क्षय" : "Decay", number: "01" },
-    { id: "filled", label: language === "hi" ? "भरा हुआ" : "Cleaned & filled", number: "02" },
-    { id: "crowned", label: language === "hi" ? "क्राउन" : "Crowned", number: "03" },
+    { id: "healthy", label: language === "hi" ? "स्वस्थ" : "Healthy", number: "01" },
+    { id: "decay", label: language === "hi" ? "क्षय" : "Decay", number: "02" },
+    { id: "filled", label: language === "hi" ? "भराई" : "Cleaned & filled", number: "03" },
+    { id: "crowned", label: language === "hi" ? "क्राउन" : "Crowned", number: "04" },
   ];
   const captions = language === "hi"
     ? [
-        "दाँत में क्षय या इनेमल को नुकसान।",
-        "प्रभावित हिस्से को साफ़ करके रिस्टोर किया जाता है।",
-        "क्राउन दाँत को सुरक्षा और मजबूती देता है।",
+        "स्वस्थ इनेमल दाँत की अंदरूनी परतों की रक्षा करता है।",
+        "खाँचों से क्षय फैलता है और इनेमल की चमक कम होती है।",
+        "क्षय हटाकर दाँत के रंग की फिलिंग से जगह भरी जाती है।",
+        "दाँत की सुरक्षा के लिए सिरेमिक क्राउन अपनी जगह आता है।",
       ]
     : stageStops.map((item) => item.caption);
-  const activeIndex = p < 0.33 ? 0 : p < 0.66 ? 1 : 2;
+  const activeIndex = p < 0.2 ? 0 : p < 0.45 ? 1 : p < 0.7 ? 2 : 3;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -140,13 +143,8 @@ export default function ToothLab() {
                 )}
               </div>
 
-              <div
-                className="mx-auto mt-4 max-w-[470px]"
-                style={{ filter: `brightness(${0.92 + shade / 100 * 0.18})` }}
-              >
-                {show3D && enabled3D
-                  ? <OptionalTooth3D stage={activeStage} />
-                  : <ToothIllustration stage={activeStage} />}
+              <div className="mx-auto mt-4 max-w-[520px]" style={{ filter: `brightness(${0.92 + shade / 100 * 0.18})` }}>
+                <ToothLabAnatomy3D progress={p} />
               </div>
 
               <p className="mt-2 min-h-10 border-t border-hairline pt-4 text-xs leading-6 text-muted-ink" aria-live="polite">
