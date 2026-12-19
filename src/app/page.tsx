@@ -6,8 +6,6 @@ import ToothAnatomy3D from "@/components/ToothAnatomy3D";
 import ToothLab from "@/components/ToothLab";
 import TreatmentIndex from "@/components/TreatmentIndex";
 import TrustStrip from "@/components/TrustStrip";
-import ClinicPlaceholders from "@/components/ClinicPlaceholders";
-import RealCases from "@/components/RealCases";
 import VisitSection from "@/components/VisitSection";
 import AppointmentForm from "@/components/AppointmentForm";
 
@@ -33,9 +31,8 @@ export default function Home() {
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: BUSINESS.rating,
-      reviewCount: BUSINESS.reviews,
     },
-    knowsAbout: [...BUSINESS.treatments.map((item) => item.en), ...BUSINESS.credentials],
+    knowsAbout: BUSINESS.treatments.map((item) => item.en),
   };
   return (
     <main id="top">
@@ -59,18 +56,10 @@ export default function Home() {
         <div className="relative mx-auto w-full max-w-[600px]"><ToothAnatomy3D /></div>
       </section>
 
-      <div className="border-y border-hairline py-4">
-        <div className="section-wrap flex flex-wrap items-center justify-between gap-3">
-          {BUSINESS.credentials.map((item) => <span key={item} className="eyebrow text-muted-ink">{item}</span>)}
-          <span className="eyebrow text-terracotta">West Delhi · India</span>
-        </div>
-      </div>
 
       <ToothLab />
       <TreatmentIndex />
       <TrustStrip />
-      <ClinicPlaceholders />
-      <RealCases />
       <VisitSection />
       <AppointmentForm />
     </main>
