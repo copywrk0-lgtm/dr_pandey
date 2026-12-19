@@ -48,7 +48,7 @@ export default function Home() {
             <a href={`${CONTACT.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`} target="_blank" rel="noreferrer" className="cta-secondary">{c.whatsapp} ↗</a>
           </div>
           <div className="mt-14 flex items-center gap-5">
-            <div><p className="display-font text-3xl">5.0 <span className="text-lg text-terracotta">★</span></p><p className="annotation mt-1">Google · {BUSINESS.reviews} reviews</p></div>
+            <div><p className="display-font text-3xl">5.0 <span className="text-lg text-terracotta">★</span></p><p className="annotation mt-1">Google rating</p></div>
             <div className="h-10 w-px bg-hairline" />
             <div><p className="text-xs font-semibold">{BUSINESS.hours}</p><p className="annotation mt-1">Open every day</p></div>
           </div>
