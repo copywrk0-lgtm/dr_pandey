@@ -25,27 +25,84 @@ const treatments: Treatment[] = [
   { id:"gums",title:"Advanced Gum Treatment",hindi:"मसूड़ों का उन्नत उपचार",description:"Gum care is tailored to the health of the supporting tissues around the teeth.",model:"https://cdn.mint.gg/owned-artifacts/39369192f3ae6a52b1480e3e94d0b2d29e2d1970ec89ad5b96adcac581d61af3",modelName:"Human Gums and Teeth",source:"https://mint.gg/free-3d-models/human-gums-and-teeth",orbit:"0deg 72deg 2.8m",stages:[{label:"Gum assessment",detail:"The dentist checks gum health, inflammation and supporting tissues."},{label:"Deep cleaning",detail:"Professional cleaning below the gumline may be recommended where indicated."},{label:"Maintenance",detail:"A personalised cleaning and review schedule helps monitor gum health."}]},
 ];
 
-function ModelViewer({ treatment, compact=false }: { treatment: Treatment; compact?: boolean }) {
+function TreatmentGlyph({ id }: { id: string }) {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return (
+    <svg viewBox="0 0 72 72" width="58" height="58" aria-hidden="true" {...common}>
+      {id === "braces" && <>
+        <path d="M17 18c0-5 4-8 9-8h20c5 0 9 3 9 8l-3 22c-1 9-7 17-16 17s-15-8-16-17z" />
+        <path d="M18 31h36M24 27v8m12-8v8m12-8v8" />
+        <rect x="21" y="28" width="6" height="6" rx="1"/><rect x="33" y="28" width="6" height="6" rx="1"/><rect x="45" y="28" width="6" height="6" rx="1"/>
+      </>}
+      {id === "ulcers" && <>
+        <path d="M10 35c8-15 18-22 26-22s18 7 26 22c-8 15-18 22-26 22S18 50 10 35z"/>
+        <ellipse cx="36" cy="35" rx="8" ry="6"/><path d="M32 35h8"/>
+      </>}
+      {id === "implant" && <>
+        <path d="M20 13c0-5 5-8 16-8s16 3 16 8l-3 17c-1 5-5 8-13 8s-12-3-13-8z"/>
+        <path d="M25 39h22l-3 8H28zM29 47l-3 5 4 4-3 5 4 4m12-18 3 5-4 4 3 5-4 4"/>
+      </>}
+      {id === "aligners" && <>
+        <path d="M13 20c0-5 4-8 9-8h28c5 0 9 3 9 8l-4 23c-2 10-8 16-19 16s-17-6-19-16z"/>
+        <path d="M14 25c13 7 31 7 44 0M18 18c11 5 25 5 36 0"/>
+      </>}
+      {id === "kids" && <>
+        <circle cx="36" cy="31" r="23"/><path d="M26 28h.1M46 28h.1M27 39c5 7 13 7 18 0"/>
+        <path d="M29 54c0 6 3 10 7 10s7-4 7-10"/>
+      </>}
+      {id === "laser" && <>
+        <path d="M18 22c0-6 5-10 18-10s18 4 18 10l-4 22c-2 9-7 15-14 15s-12-6-14-15z"/>
+        <path d="M36 2v7M8 12l6 6m44-6-6 6M5 34h8m46 0h8M36 23l-5 9h7l-5 10"/>
+      </>}
+      {id === "root-canal" && <>
+        <path d="M18 14c0-6 6-9 18-9s18 3 18 9l-3 22c-1 8-6 13-10 17l-5 13-5-13c-4-4-9-9-10-17z"/>
+        <path d="M36 30v27m-7-20c-1 8 1 13 7 20m7-20c1 8-1 13-7 20"/>
+      </>}
+      {id === "crowns" && <>
+        <path d="M13 20l12 8 11-16 11 16 12-8-5 29H18z"/>
+        <path d="M18 49h36M23 54h26"/>
+      </>}
+      {id === "fillings" && <>
+        <path d="M17 15c0-6 6-10 19-10s19 4 19 10l-4 25c-1 8-7 13-15 13s-14-5-15-13z"/>
+        <path d="M25 23c4-5 18-5 22 0l-3 9H28z"/>
+      </>}
+      {id === "wisdom" && <>
+        <path d="M5 18c0-5 4-8 11-8s11 3 11 8l-2 19c-1 7-5 12-9 12S7 44 6 37z"/>
+        <path d="M45 18c0-5 4-8 11-8s11 3 11 8l-2 19c-1 7-5 12-9 12s-8-5-9-12z"/>
+      </>}
+      {id === "dentures" && <>
+        <path d="M9 27c8-12 17-17 27-17s19 5 27 17"/>
+        <path d="M12 28h48v8c0 13-11 23-24 23S12 49 12 36z"/>
+        <path d="M19 30v10m9-12v14m16-14v14m9-12v10"/>
+      </>}
+      {id === "gums" && <>
+        <path d="M9 29c8-9 17-13 27-13s19 4 27 13v10c-8 6-17 9-27 9S17 45 9 39z"/>
+        <path d="M17 29v10c0 6 3 9 7 9s7-3 7-9V26m8 0v13c0 6 3 9 7 9s7-3 7-9V29"/>
+      </>}
+    </svg>
+  );
+}
+
+function ModelViewer({ treatment }: { treatment: Treatment }) {
   return createElement("model-viewer", {
     src: treatment.model,
     alt: treatment.modelName,
-    "camera-controls": !compact,
+    "camera-controls": true,
     "auto-rotate": true,
     "auto-rotate-delay": "0",
-    "rotation-per-second": compact ? "18deg" : "12deg",
+    "rotation-per-second": "12deg",
     "interaction-prompt": "none",
     "loading": "lazy",
     "reveal": "auto",
-    "shadow-intensity": compact ? "0.55" : "0.9",
+    "shadow-intensity": "0.9",
     "shadow-softness": "0.9",
     "exposure": "1.05",
     "tone-mapping": "aces",
     "environment-image": "neutral",
     "camera-orbit": treatment.orbit,
-    "field-of-view": compact ? "30deg" : "26deg",
+    "field-of-view": "26deg",
     "touch-action": "pan-y",
-    "disable-zoom": compact,
-    style: { display:"block", width:"100%", height:compact?"148px":"100%", background:"transparent", "--poster-color":"transparent" } as CSSProperties,
+    style: { display:"block", width:"100%", height:"100%", background:"transparent", "--poster-color":"transparent" } as CSSProperties,
   });
 }
 
@@ -74,11 +131,11 @@ export default function TreatmentIndex() {
   return <section id="treatments" className="treatment-index">
     <div className="treatment-index-head">
       <div><p className="treatment-kicker">CARE / 01—12</p><h2>{language==="hi"?"उपचार और देखभाल":"Treatments at Dr. Pandey’s"}</h2></div>
-      <p>{language==="hi"?"हर उपचार को वास्तविक 3D मॉडल में देखें। किसी भी कार्ड को चुनें और प्रक्रिया के चरण जानें।":"Explore each treatment through a detailed 3D anatomical model. Open a card to rotate the model and understand the main stages of care."}</p>
+      <p>{language==="hi"?"हर उपचार को वास्तविक 3D मॉडल में देखें। किसी भी कार्ड को चुनें और प्रक्रिया के चरण जानें।":"Choose a treatment to explore its stages and view an illustrative 3D model."}</p>
     </div>
     <div className="treatment-card-grid">
       {treatments.map((t,index)=><button type="button" className="treatment-tile" key={t.id} onClick={()=>{setSelected(t);setStage(0);}}>
-        <span className="treatment-tile-art"><ModelViewer treatment={t} compact/><span className="treatment-tile-index">{String(index+1).padStart(2,"0")}</span><span className="treatment-tile-open">↗</span><span className="treatment-tile-drag">3D MODEL</span></span>
+        <span className="treatment-tile-art"><span className="treatment-glyph"><TreatmentGlyph id={t.id}/></span><span className="treatment-tile-index">{String(index+1).padStart(2,"0")}</span><span className="treatment-tile-open">↗</span><span className="treatment-tile-drag">3D MODEL</span></span>
         <span className="treatment-tile-title">{language==="hi"?t.hindi:t.title}</span>
         <span className="treatment-tile-cta">EXPLORE PROCEDURE <span>↗</span></span>
       </button>)}
