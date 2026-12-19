@@ -1,44 +1,46 @@
-# Dr. Pandey's Dental Hospital — website source
+# Dr. Pandey's Dental Hospital
 
-A mobile-first Next.js App Router website using TypeScript, Tailwind CSS v4, GSAP-ready structure, and an optional React Three Fiber tooth viewer.
+A mobile-first dental clinic website built with Next.js App Router, TypeScript, Tailwind CSS v4, GSAP ScrollTrigger, React Three Fiber and Google `<model-viewer>`.
 
 ## Requirements
-- Node.js 20.9 or newer
+
+- Node.js 20.9+
 - npm
-- Windows PowerShell
 
 ## Run locally
-```powershell
+
+```bash
 npm install
-Copy-Item .env.example .env.local
 npm run dev
 ```
+
 Open http://localhost:3000.
 
-## Production build
-```powershell
+## Production checks
+
+```bash
+npm run lint
 npm run build
 npm run start
 ```
 
-## Before publishing
-1. Replace `https://example.com` in `src/app/layout.tsx` with the real website domain.
-2. Replace `{{DOCTOR_NAME}}`, `{{DOCTOR_QUALIFICATIONS}}`, `{{CLINIC_PHOTO_1}}`, `{{CLINIC_PHOTO_2}}`, `{{CASE_PHOTO_1_BEFORE}}`, `{{CASE_PHOTO_2_BEFORE}}`, and `{{CASE_CAPTION_1}}` / `{{CASE_CAPTION_2}}` with clinic-approved content.
-3. Supply real before/after photographs only when the clinic has consent to publish them.
-4. Verify all business details and Google listing details with the clinic before launch.
-5. Replace the generated tooth diagram with reviewed clinical artwork if it will be used as patient education.
+## Before launch
 
-## Optional 3D tooth
-The 2D SVG is the default, fast fallback. To enable the optional 3D viewer:
-1. Add a clinically appropriate, licensed, optimized GLB file at `public/models/tooth.glb` (target under 500 KB).
-2. Set `NEXT_PUBLIC_ENABLE_3D_TOOTH=true` in `.env.local`.
-3. Restart the dev server.
+1. Confirm the clinic's phone number, address, hours, credentials, rating and review count with the clinic.
+2. Confirm the real production domain and add it as `metadataBase` in `src/app/layout.tsx` before launch.
+3. Check that the clinic's recognition photograph is approved for public use.
+4. Confirm that every 3D model is reachable and that its licence/attribution is appropriate for the site's use.
+5. Test the WhatsApp enquiry, phone, directions, map embed and appointment form on mobile and desktop.
+6. Review the Tooth Lab animation against the actual GLB model. Its shader is an educational visual effect, not a clinically accurate simulation of caries or restorative dentistry.
+7. Validate the final deployed page's structured data and metadata.
 
-The current 3D component changes the model material by selected illustrative stage. It does not claim to morph a decayed tooth into a real post-treatment state or provide a medical simulation. A clipping-plane cross-section and anatomically accurate separate model states require a purpose-built GLB and review.
+## Implementation notes
 
-## Notes
+- The hero and Tooth Lab use the same anatomical tooth asset.
+- Tooth Lab progress is driven by GSAP ScrollTrigger. On desktop the section pins during the progression; on smaller screens it follows normal page scrolling.
+- Decay staining, reduced gloss and the filling transition are shader-uniform effects. A ceramic crown model lowers into position during the final stage.
+- Treatment gallery models are loaded from their external asset URLs and require an internet connection.
 - The appointment form opens WhatsApp with a prefilled enquiry. It does not submit to a server or confirm an appointment.
-- The map is an embedded Google Maps query and the directions button uses the supplied Google Maps directions URL.
-- Language toggle switches the authored site copy between English and Hindi.
-- Google rating/review count are presented as supplied business facts; verify before publishing if they change.
-- LocalBusiness and Dentist JSON-LD are emitted from `src/app/page.tsx`. Validate the final deployed URL and structured data before launch.
+- The map is an embedded Google Maps query. The directions button opens the supplied Google Maps directions URL.
+- The language toggle switches authored interface copy between English and Hindi.
+- Dental treatment suitability and care plans require an in-person assessment by a dental professional.
