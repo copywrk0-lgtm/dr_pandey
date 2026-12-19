@@ -131,7 +131,7 @@ export default function TreatmentIndex() {
   return <section id="treatments" className="treatment-index">
     <div className="treatment-index-head">
       <div><p className="treatment-kicker">CARE / 01—12</p><h2>{language==="hi"?"उपचार और देखभाल":"Treatments at Dr. Pandey’s"}</h2></div>
-      <p>{language==="hi"?"हर उपचार को वास्तविक 3D मॉडल में देखें। किसी भी कार्ड को चुनें और प्रक्रिया के चरण जानें।":"Choose a treatment to explore its stages and view an illustrative 3D model."}</p>
+      <p>{language==="hi"?"किसी भी उपचार को चुनें और उसके चरणों तथा उदाहरणात्मक 3D मॉडल को देखें।":"Choose a treatment to explore its stages and view an illustrative 3D model."}</p>
     </div>
     <div className="treatment-card-grid">
       {treatments.map((t,index)=><button type="button" className="treatment-tile" key={t.id} onClick={()=>{setSelected(t);setStage(0);}}>
